@@ -54,7 +54,7 @@ class SupabaseStore {
   }
   async resetPassword(email) {
     const c = await this.c();
-    const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/isso-crm/' }); // o painel mostra a tela de nova senha
     if (error) throw new Error(error.message);
   }
   async updatePassword(senha) {
@@ -71,7 +71,7 @@ class SupabaseStore {
   // Cadastro de um consultório novo: o banco cria a clínica (ver schema.sql)
   async signUp({ email, senha, ...dados }) {
     const c = await this.c();
-    const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+    const base = location.origin + '/isso-crm/'; // após confirmar o e-mail, abre direto o painel
     const meta = dados.convite ? { convite: dados.convite } : { cadastro: 'clinica', ...dados };
     const { data, error } = await c.auth.signUp({
       email, password: senha,
