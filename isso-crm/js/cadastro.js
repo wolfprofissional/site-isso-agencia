@@ -22,7 +22,6 @@ let store;
 
 function init() {
   document.title = 'Cadastro · ' + CONFIG.APP_NAME;
-  $('#dias-teste').textContent = CONFIG.DIAS_TESTE;
   form.uf.insertAdjacentHTML('beforeend', UFS.map(u => `<option ${u === 'MG' ? 'selected' : ''}>${u}</option>`).join(''));
   $('#seg-dentistas').innerHTML = DENTISTAS.map((d, i) =>
     `<label class="seg-op"><input type="radio" name="dentistas" value="${esc(d)}" ${i === 0 ? 'checked' : ''}><span>${esc(d)}</span></label>`).join('');
@@ -72,7 +71,7 @@ async function modoConvite() {
       <label>E-mail<input name="email" type="email" value="${esc(convite.email)}" readonly></label>
       <label>Crie uma senha *<input name="senha" type="password" minlength="8" autocomplete="new-password" placeholder="Pelo menos 8 caracteres"></label>
       <label>Repita a senha *<input name="senha2" type="password" autocomplete="new-password"></label>
-      <label class="aceite"><input type="checkbox" name="aceite"><span>Li e aceito os termos de uso e a política de privacidade do ${esc(CONFIG.APP_NAME)}.</span></label>
+      <label class="aceite"><input type="checkbox" name="aceite"><span>Li e aceito os <a href="/isso-crm/termos/" target="_blank" rel="noopener">termos de uso</a> e a <a href="/isso-crm/privacidade/" target="_blank" rel="noopener">política de privacidade</a> do ${esc(CONFIG.APP_NAME)}.</span></label>
       <p class="erro" id="erro-conv" hidden></p>
       <button class="btn btn-primary btn-lg btn-bloco" type="submit">Entrar na equipe</button>
     </form>`;
@@ -251,7 +250,7 @@ function sucesso(d, r) {
     ok.innerHTML = `<span class="ok-mark">isso<span class="bang">!</span></span>
       <h2>Tudo certo, ${esc(primeiro)}.</h2>
       <p>Esta é a versão de demonstração, então nenhum dado foi enviado. Com o sistema ligado ao banco, o
-      <b>${esc(d.clinica_nome)}</b> é criado aqui mesmo, com ${CONFIG.DIAS_TESTE} dias de teste grátis.</p>
+      <b>${esc(d.clinica_nome)}</b> é criado aqui mesmo.</p>
       <a class="btn btn-primary btn-lg btn-bloco" href="/isso-crm/">Ver o painel de demonstração</a>`;
   } else {
     ok.innerHTML = `<span class="ok-mark">isso<span class="bang">!</span></span>

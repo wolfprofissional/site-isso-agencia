@@ -8,14 +8,14 @@ export const CONFIG = {
   // Conexão com o Supabase (Project Settings > API).
   // Vazio = MODO DEMONSTRAÇÃO, com dados de exemplo salvos só no navegador.
   // A "anon key" é pública por natureza: quem protege os dados é o banco (RLS).
-  SUPABASE_URL: '',
+  SUPABASE_URL: 'https://okyiixvdizsfufcrzwkn.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_2WbHDMivBA3TZhPSfexJ2Q_8eMTK61D',
 
   // De onde o contato chegou (a maioria chega pelo WhatsApp do site ou do Instagram)
   ORIGENS: [], // preenchido pelo perfil (veja ORIGENS_PADRAO e PERFIS)
 
-  // Dias de teste grátis para quem se cadastra sozinho
-  DIAS_TESTE: 14,
+  // Sem teste com prazo: quem se cadastra continua com acesso (cobrança combinada fora do sistema)
+  DIAS_TESTE: 0,
 
   // WhatsApp da agência, para o cliente falar com vocês (ex.: '5531999999999')
   WHATSAPP_AGENCIA: '',

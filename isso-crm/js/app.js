@@ -113,12 +113,9 @@ async function entrar() {
 async function sair() { await state.store.signOut(); if (state.store.demo) location.href = '/isso-crm/entrar/'; else location.reload(); }
 
 function situacao() {
+  // Sem bloqueio por fim de teste: só uma conta suspensa manualmente fica pausada
   const c = clinicaAtual() || {};
   if (c.status === 'suspensa') return { bloqueada: true };
-  if (c.status === 'teste' && c.teste_ate) {
-    const resta = diasEntre(hoje(), c.teste_ate);
-    return resta < 0 ? { bloqueada: true, fimTeste: true } : { resta };
-  }
   return {};
 }
 
@@ -127,7 +124,7 @@ async function carregarLeads() {
   if (s.bloqueada) {
     const wa = CONFIG.WHATSAPP_AGENCIA ? `https://wa.me/${CONFIG.WHATSAPP_AGENCIA}?text=${encodeURIComponent('Olá! Quero continuar usando o Isso! CRM no ' + (clinicaAtual()?.nome || 'minha clínica') + '.')}` : null;
     $('#view').innerHTML = `<div class="vazio vazio-grande"><span class="vazio-mark">isso<span class="bang">!</span></span>
-      <strong>${s.fimTeste ? 'Seu teste grátis terminou.' : `O acesso ${PERFIL.localDo} está pausado.`}</strong>
+      <strong>O acesso ${PERFIL.localDo} está pausado.</strong>
       <span>Seus ${T.pessoas} continuam guardados. Fale com a gente para continuar.</span>
       ${wa ? `<a class="btn btn-wa" href="${esc(wa)}" target="_blank" rel="noopener">${ICON.wa}Falar no WhatsApp</a>` : ''}</div>`;
     return;

@@ -13,7 +13,8 @@ Site institucional da Isso! Agência de Desejo (Isso Comunicação e Marketing L
 - `/isso-crm/cadastro/` — criar conta · `/isso-crm/entrar/` — login
 - `/isso-crm/cadastro/dentistas/`, `/medicos/`, `/estetica/`, `/veterinarios/`, `/agencias/` — cadastro já no perfil certo
 - Convites da equipe: `/isso-crm/cadastro/?convite=...`
-- Configuração (Supabase, WhatsApp, dias de teste): `isso-crm/js/config.js`. Sem `SUPABASE_URL`, roda em modo demonstração, com dados salvos só no navegador.
+- `/isso-crm/termos/` e `/isso-crm/privacidade/` — termos de uso e política de privacidade (LGPD)
+- Configuração (Supabase, WhatsApp): `isso-crm/js/config.js`. Conectado ao Supabase de produção. Sem teste com prazo: só contas com status `suspensa` ficam bloqueadas.
 
 ## Publicação
 GitHub Pages servindo a branch `main`, pasta raiz. Qualquer commit na `main` atualiza o site em 1–2 minutos.
