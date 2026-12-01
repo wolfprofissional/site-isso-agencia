@@ -4,7 +4,9 @@ Site institucional da Isso! Agência de Desejo (Isso Comunicação e Marketing L
 
 ## Arquivos
 - `index.html` — página única (estilos e script embutidos), seguindo o manual da marca Isso!
-- `favicon.svg` — ícone da aba
+- `favicon.svg`, `favicon-*.png`, `apple-touch-icon.png`, `site.webmanifest` — símbolo "!" da marca no navegador e no celular
+- `assets/logo.svg`, `assets/logo-negativa.svg`, `assets/simbolo.svg` — logo principal vetorizada
+- `assets/og.png` — imagem de compartilhamento (WhatsApp, redes)
 - `CNAME` — domínio próprio para o GitHub Pages
 
 ## Isso! CRM (`/isso-crm/`)
