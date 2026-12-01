@@ -1,98 +1,453 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Isso! Agência de Desejo — social media, tráfego pago e sites</title>
-  <meta name="description" content="Agência de marketing digital em Lagoa Santa-MG. Social media, tráfego pago e sites feitos para o seu cliente olhar e dizer: isso!">
-  <meta property="og:title" content="Isso! Agência de Desejo">
-  <meta property="og:description" content="Social media, tráfego pago e sites feitos para o seu cliente olhar e dizer: isso!">
-  <meta property="og:url" content="https://issoagenciadesejo.com.br/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta name="theme-color" content="#D7193B">
-  <link rel="canonical" href="https://issoagenciadesejo.com.br/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isso! Agência de Desejo</title>
+<meta name="description" content="Marcas que fazem o cliente dizer: é isso. Social media, tráfego pago e sites em Lagoa Santa-MG.">
+<link rel="canonical" href="https://issoagenciadesejo.com.br/">
+<meta property="og:title" content="Isso! Agência de Desejo">
+<meta property="og:description" content="Marcas que fazem o cliente dizer: é isso. Social media, tráfego pago e sites.">
+<meta property="og:url" content="https://issoagenciadesejo.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#141416">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sofisticada, direta, provocadora — a criança interior com estratégia
+   IDEA: o manual da marca vivo: o "!" e o ponto vermelho são o desejo
+   PICTURE: o ponto vermelho gigante, cortado na borda, atrás do logo
+   COLOUR and TYPE: marfim, grafite e pedra; vermelho só no ponto. Fraunces + DM Sans
+   LAYOUT: faixas cheias, frases terminando no ponto vermelho, WhatsApp flutuante com cadastro */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F3F0EA,#141416);
+  --ink:light-dark(#141416,#F3F0EA);
+  --soft:light-dark(#4A4845,#B8B3AB);
+  --pedra:#BDB6AA;
+  --line:light-dark(#D9D3C8,#2C2B2E);
+  --card:light-dark(#FBF9F5,#1C1C1F);
+  --red:light-dark(#C8382B,#E8604F);
+  --redfill:#C8382B;
+  --grafite:#141416;--marfim:#F3F0EA;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-0.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.b{color:var(--red)}
+[hidden]{display:none!important}
+.dot{color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,20px)}
+
+/* Topo */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,20px)}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo b{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1;letter-spacing:-0.02em}
+.logo small{font-size:14px;color:var(--soft)}
+.top nav{display:flex;gap:clamp(12px,2.5vw,28px);align-items:center;font-size:15px}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:600 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn.sm{min-height:42px;padding:0 18px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding-top:clamp(64px,10vw,140px);padding-bottom:clamp(64px,10vw,140px)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:end}
+.sun{position:absolute;z-index:0;right:-14vw;top:50%;transform:translateY(-50%);width:min(64vw,780px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 32%,#D8473A 0%,var(--redfill) 55%,#A92C21 100%);animation:sobe 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sobe{from{transform:translateY(-38%) scale(.86);opacity:0}}
+.hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.98;max-width:12ch}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:36ch;margin-top:28px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero aside{align-self:center;justify-self:end;text-align:right;color:var(--marfim);max-width:22ch}
+.hero aside .big{font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.1}
+.hero aside p+p{margin-top:10px;font-size:15px;opacity:.85}
+
+/* Manifesto */
+.mani{background:var(--grafite);color:var(--marfim)}
+.mani .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+.mani h2{font-size:clamp(34px,4.2vw,52px)}
+.mani .txt p{font-family:var(--serif);font-size:clamp(22px,2.3vw,30px);line-height:1.35;max-width:30ch}
+.mani .txt p+p{margin-top:24px}
+.mani .bang{color:#E8604F}
+.mani .txt .sign{font-family:var(--serif);font-size:clamp(56px,8vw,112px);line-height:1;margin-top:32px}
+
+/* Serviços */
+.serv h2,.why h2{font-size:clamp(34px,4.2vw,52px);max-width:18ch}
+.serv .intro{margin-top:16px;color:var(--soft);max-width:52ch}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:14px}
+.s h3{font-size:36px;letter-spacing:-0.02em}
+.s h3 .sv{font-family:var(--sans);font-weight:500;font-size:22px;margin-left:4px;color:var(--soft)}
+.s p{color:var(--soft)}
+.s ul{list-style:none;margin:auto 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
+.s li{font-size:14px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--pedra) 28%,transparent)}
+
+/* Por que Isso */
+.why{border-top:1px solid var(--line)}
+.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.wgrid h3{font-size:26px;margin-bottom:12px}
+.wgrid p{color:var(--soft);max-width:34ch}
+
+/* Tom */
+.tom{background:color-mix(in srgb,var(--pedra) 30%,var(--bg))}
+.tom .wrap{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:baseline}
+.tom p{font-family:var(--serif);font-size:clamp(34px,5vw,68px);line-height:1.05}
+
+/* Chamada final */
+.cta{background:var(--redfill);color:var(--marfim);text-align:center}
+.cta .mark{font-family:var(--serif);font-weight:500;font-size:clamp(96px,16vw,200px);line-height:.9;letter-spacing:-0.03em}
+.cta h2{font-size:clamp(30px,4vw,48px);margin:24px auto 0;max-width:20ch}
+.cta p{margin:16px auto 32px;max-width:44ch;opacity:.9}
+.cta .btn{background:var(--marfim);color:var(--grafite)}
+
+/* Rodapé */
+.foot{background:var(--grafite);color:#B8B3AB;font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.foot .logo b{color:var(--marfim)}
+.foot .logo b .bang{color:#E8604F}
+.foot a{color:var(--marfim)}
+
+/* WhatsApp flutuante */
+.wa{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;border:0;cursor:pointer;background:none;padding:0}
+.wa .tip{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font:500 15px var(--sans);box-shadow:0 8px 24px -12px rgba(20,20,22,.35);white-space:nowrap}
+.wa .ic{position:relative;width:64px;height:64px;border-radius:50%;background:#1FAF55;display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(20,20,22,.55);transition:transform .2s ease}
+.wa:hover .ic{transform:scale(1.06) rotate(-4deg)}
+.wa .ic svg{width:34px;height:34px;fill:#fff}
+.wa .ic::after{content:"";position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:var(--redfill);border:3px solid var(--bg)}
+
+/* Pop-up */
+dialog{border:0;padding:0;border-radius:24px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(20,20,22,.62);backdrop-filter:blur(3px)}
+dialog[open]{animation:abre .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes abre{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.dh{position:relative;overflow:hidden;padding:28px 28px 20px;border-bottom:1px solid var(--line)}
+.dh::before{content:"";position:absolute;right:-60px;top:-70px;width:180px;height:180px;border-radius:50%;background:var(--redfill)}
+.dh h2{position:relative;font-size:32px;max-width:14ch}
+.dh p{position:relative;color:var(--soft);margin-top:8px;max-width:34ch;font-size:16px}
+.x{position:absolute;z-index:1;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--marfim);color:var(--grafite);font-size:24px;line-height:1;cursor:pointer}
+form{padding:24px 28px 28px;display:grid;gap:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label,legend{font-weight:500;font-size:15px;display:block;margin-bottom:6px}
+label .req{color:var(--red);margin-left:2px}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px var(--sans)}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.err input,.err select{border-color:var(--red)}
+.msg{display:none;color:var(--red);font-size:14px;margin-top:6px}
+.err .msg{display:block}
+fieldset{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.chips input{accent-color:var(--redfill);width:18px;height:18px;margin:0}
+.chips label:has(input:checked){border-color:var(--ink)}
+.chips b{font-family:var(--serif);font-weight:500}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft)}
+.ok input{accent-color:var(--redfill);width:18px;height:18px;margin:2px 0 0;flex:none}
+form .btn{width:100%;min-height:54px;font-size:17px}
+.done{padding:28px;display:none;gap:16px}
+.done.on{display:grid}
+.done h3{font-size:30px}
+.done p{color:var(--soft)}
+.done .btn{width:100%}
+.note{font-size:13px;color:var(--soft)}
+
+@media (max-width:900px){
+  .hero .wrap,.mani .wrap{grid-template-columns:1fr}
+  .hero aside{justify-self:start;text-align:left;color:var(--ink)}
+  .sun{right:-40vw;top:auto;bottom:-62vw;transform:none;width:110vw}
+  @keyframes sobe{from{transform:translateY(12%) scale(.9);opacity:0}}
+  .hero{padding-bottom:clamp(240px,60vw,420px)}
+  .sgrid,.wgrid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .top nav a:not(.btn){display:none}
+  .logo small{display:none}
+  .row{grid-template-columns:1fr}
+  .wa .tip{display:none}
+  .dh,form,.done{padding-left:20px;padding-right:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="topo">
-    <a class="marca" href="#topo" aria-label="Isso! Agência de Desejo, início">Isso!</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Isso! Agência de Desejo, início"><b>isso<span class="b">!</span></b><small>Agência de desejo</small></a>
     <nav aria-label="Principal">
+      <a href="#manifesto">Manifesto</a>
       <a href="#servicos">Serviços</a>
-      <a href="#desejos">Os 7 desejos</a>
-      <a class="nav-cta" href="#contato">Fale com a gente</a>
+      <button class="btn sm" type="button" data-open>Fale com a gente</button>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main id="conteudo">
-    <section class="hero" id="topo" aria-labelledby="hero-titulo">
-      <h1 id="hero-titulo" class="hero-palavra" aria-label="Isso!">
-        <span class="l">I</span><span class="l">s</span><span class="l">s</span><span class="l">o</span><span class="l bang">!</span>
-      </h1>
-      <div class="hero-texto">
-        <p class="hero-lead">É o que a criança dentro de cada cliente diz quando vê algo que quer.</p>
-        <p>Somos uma agência de desejo. Fazemos social media, tráfego pago e sites para que o seu cliente olhe para o que você vende e aponte.</p>
-        <a class="botao" href="#contato">Quero que digam isso</a>
+<main>
+  <section class="band hero" id="inicio" aria-labelledby="h-hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <h1 id="h-hero">Seu cliente já sabe o que quer. Sua marca sabe mostrar?</h1>
+        <p class="lede">Social media, tráfego pago e sites que fazem as pessoas escolherem você sem precisar de empurrão<span class="dot">.</span></p>
+        <div class="acts">
+          <button class="btn" type="button" data-open>Bora descobrir o que o seu cliente deseja?</button>
+          <a class="btn ghost" href="#servicos">Ver serviços</a>
+        </div>
       </div>
-    </section>
+      <aside>
+        <p class="big">Marcas que fazem o cliente dizer: é isso.</p>
+        <p>Lagoa Santa e Grande BH</p>
+      </aside>
+    </div>
+  </section>
 
-    <section class="servicos" id="servicos" aria-labelledby="servicos-titulo">
-      <h2 id="servicos-titulo">O que a gente faz</h2>
-      <div class="servicos-lista">
-        <article>
-          <h3>Social media</h3>
-          <p>Planejamento, roteiros, gravação e postagem. Um Instagram que dá vontade de seguir, salvar e mandar para alguém.</p>
+  <section class="band mani" id="manifesto" aria-labelledby="h-mani">
+    <div class="wrap">
+      <h2 id="h-mani">Manifesto</h2>
+      <div class="txt">
+        <p>Ninguém acorda querendo um anúncio. A gente acorda querendo coisas: ser visto, pertencer, ganhar, se divertir, se sentir seguro.</p>
+        <p>Por trás de toda compra existe um desejo, e por trás de todo desejo existe uma criança dizendo “eu quero”.</p>
+        <p>Nosso trabalho não é empurrar. É encontrar esse desejo e acender. Quando a marca acerta, o cliente nem pensa. Só aponta e diz:</p>
+        <p class="sign">isso<span class="bang">!</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band serv" id="servicos" aria-labelledby="h-serv">
+    <div class="wrap">
+      <h2 id="h-serv">Menos post, mais desejo<span class="dot">.</span></h2>
+      <p class="intro">Três frentes que trabalham juntas para a sua marca ser escolhida, não só vista.</p>
+      <div class="sgrid">
+        <article class="s">
+          <h3>isso<span class="b">!</span><span class="sv">social</span></h3>
+          <p>Redes sociais que fazem a marca ser desejada, não só vista.</p>
+          <ul><li>Estratégia</li><li>Conteúdo</li><li>Gestão de perfis</li></ul>
         </article>
-        <article>
-          <h3>Tráfego pago</h3>
-          <p>Campanhas no Meta e no Google com relatório semanal. Verba colocada em quem já está quase dizendo sim.</p>
+        <article class="s">
+          <h3>isso<span class="b">!</span><span class="sv">ads</span></h3>
+          <p>Tráfego pago para chegar em quem já está pronto para dizer “é isso”.</p>
+          <ul><li>Meta Ads</li><li>Google Ads</li><li>Relatórios</li></ul>
         </article>
-        <article>
-          <h3>Sites e páginas</h3>
-          <p>Sites e landing pages rápidos, bonitos e feitos para converter. Do lançamento imobiliário ao consultório.</p>
+        <article class="s">
+          <h3>isso<span class="b">!</span><span class="sv">sites</span></h3>
+          <p>Sites que transformam visita em vontade.</p>
+          <ul><li>Sites</li><li>Landing pages</li><li>Páginas de vendas</li></ul>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="desejos" id="desejos" aria-labelledby="desejos-titulo">
-      <div class="desejos-intro">
-        <h2 id="desejos-titulo">Os 7 desejos</h2>
-        <p>Ninguém compra por lógica. Compra porque quer, e depois explica. Cada campanha nossa mexe em pelo menos um destes.</p>
+  <section class="band why" aria-labelledby="h-why">
+    <div class="wrap">
+      <h2 id="h-why">O desejo não se explica. A gente aponta e diz: isso<span class="dot">!</span></h2>
+      <div class="wgrid">
+        <div>
+          <h3>O Id em português</h3>
+          <p>Freud chamou de “Es”, “isso” em alemão, a parte da mente onde moram os desejos, os pecados e a criança interior.</p>
+        </div>
+        <div>
+          <h3>A exclamação do desejo</h3>
+          <p>“Isso!” é o que a gente diz quando encontra exatamente o que queria. É a reação que a agência quer provocar.</p>
+        </div>
+        <div>
+          <h3>Atração, não empurrão</h3>
+          <p>Ninguém convence o cliente a dizer “é isso”. Ele chega sozinho, quando a marca acerta o desejo.</p>
+        </div>
       </div>
-      <ul class="desejos-lista">
-        <li><span class="pecado">Vaidade</span><span class="frase">“Quero ser visto com isso.”</span></li>
-        <li><span class="pecado">Gula</span><span class="frase">“Só mais um.”</span></li>
-        <li><span class="pecado">Inveja</span><span class="frase">“Todo mundo já tem.”</span></li>
-        <li><span class="pecado">Luxúria</span><span class="frase">“Me ganhou só de olhar.”</span></li>
-        <li><span class="pecado">Preguiça</span><span class="frase">“Resolve pra mim.”</span></li>
-        <li><span class="pecado">Ira</span><span class="frase">“Chega de esperar. Quero agora.”</span></li>
-        <li><span class="pecado">Avareza</span><span class="frase">“Vale cada centavo.”</span></li>
-      </ul>
-    </section>
+    </div>
+  </section>
 
-    <section class="para-quem" aria-labelledby="para-quem-titulo">
-      <h2 id="para-quem-titulo">Para quem vende o que se deseja</h2>
-      <p>Construtoras, imobiliárias, consultórios, clínicas de estética e negócios locais da Grande BH que precisam de gente querendo, não só olhando.</p>
-    </section>
+  <section class="band tom" aria-label="Como a Isso! fala">
+    <div class="wrap">
+      <p>Isso vende<span class="dot">.</span></p>
+      <p>Isso é desejo<span class="dot">.</span></p>
+      <p>Seu cliente vai dizer: isso<span class="dot">!</span></p>
+    </div>
+  </section>
 
-    <section class="contato" id="contato" aria-labelledby="contato-titulo">
-      <h2 id="contato-titulo">Bora fazer o seu cliente dizer isso?</h2>
-      <p>Manda uma mensagem no Instagram contando o que você vende. A gente responde com uma ideia.</p>
-      <a class="botao botao-claro" href="https://instagram.com/isso.agenciadedesejo" target="_blank" rel="noopener">Chamar no Instagram</a>
-      <p class="arroba">@isso.agenciadedesejo</p>
-    </section>
-  </main>
+  <section class="band cta" aria-labelledby="h-cta">
+    <div class="mark" aria-hidden="true">isso!</div>
+    <h2 id="h-cta">Bora descobrir o que o seu cliente deseja?</h2>
+    <p>Conta rapidinho sobre o seu negócio. A conversa continua no WhatsApp, com uma ideia para a sua marca.</p>
+    <button class="btn" type="button" data-open>Quero conversar</button>
+  </section>
+</main>
 
-  <footer class="rodape">
-    <p><strong>Isso! Agência de Desejo</strong></p>
-    <p>Isso Comunicação e Marketing LTDA</p>
-    <p>Lagoa Santa, Minas Gerais</p>
-  </footer>
+<footer class="band foot">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Isso! Agência de Desejo"><b>isso<span class="bang">!</span></b></a>
+    <p>Isso Comunicação e Marketing LTDA · Lagoa Santa, MG</p>
+    <p>Instagram <a href="https://instagram.com/isso.agenciadedesejo">@isso.agenciadedesejo</a></p>
+  </div>
+</footer>
+
+<button class="wa" type="button" data-open aria-label="Falar no WhatsApp">
+  <span class="tip">Bora conversar?</span>
+  <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4A10.4 10.4 0 0 1 5.4 15.8C5.4 10 10.2 5.3 16 5.3s10.6 4.7 10.6 10.5S21.8 26.4 16 26.4zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5l-.2-.1z"/></svg></span>
+</button>
+
+<dialog id="pop" aria-labelledby="pop-t">
+  <div class="dh">
+    <button class="x" type="button" data-close aria-label="Fechar">×</button>
+    <h2 id="pop-t">Bora conversar?</h2>
+    <p>Preencha em 30 segundos e siga para o nosso WhatsApp com tudo já escrito.</p>
+  </div>
+
+  <form id="f" novalidate>
+    <div class="row">
+      <div class="fld" data-f="nome">
+        <label for="nome">Seu nome<span class="req" aria-hidden="true">*</span></label>
+        <input id="nome" name="nome" type="text" autocomplete="name" required>
+        <p class="msg">Escreva seu nome.</p>
+      </div>
+      <div class="fld" data-f="zap">
+        <label for="zap">WhatsApp<span class="req" aria-hidden="true">*</span></label>
+        <input id="zap" name="zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999" required>
+        <p class="msg">Informe um número com DDD.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="fld">
+        <label for="empresa">Empresa ou marca</label>
+        <input id="empresa" name="empresa" type="text" autocomplete="organization">
+      </div>
+      <div class="fld" data-f="seg">
+        <label for="seg">Segmento<span class="req" aria-hidden="true">*</span></label>
+        <select id="seg" name="seg" required>
+          <option value="">Escolha</option>
+          <option>Construtora ou incorporadora</option>
+          <option>Imobiliária ou corretor</option>
+          <option>Saúde, odontologia ou estética</option>
+          <option>Comércio ou serviço local</option>
+          <option>Outro</option>
+        </select>
+        <p class="msg">Escolha o segmento.</p>
+      </div>
+    </div>
+    <fieldset>
+      <legend>O que você quer agora?</legend>
+      <div class="chips">
+        <label><input type="checkbox" name="serv" value="isso! social"><span><b>isso!</b> social</span></label>
+        <label><input type="checkbox" name="serv" value="isso! ads"><span><b>isso!</b> ads</span></label>
+        <label><input type="checkbox" name="serv" value="isso! sites"><span><b>isso!</b> sites</span></label>
+      </div>
+    </fieldset>
+    <div class="fld">
+      <label for="obs">Conta um pouco do que você vende</label>
+      <textarea id="obs" name="obs" placeholder="Ex.: lançamento de 40 apartamentos em Lagoa Santa"></textarea>
+    </div>
+    <div class="fld" data-f="lgpd">
+      <label class="ok"><input id="lgpd" type="checkbox" required><span>Autorizo a Isso! a entrar em contato comigo pelo WhatsApp sobre este pedido.</span></label>
+      <p class="msg">Marque para a gente poder responder.</p>
+    </div>
+    <button class="btn" type="submit">Continuar no WhatsApp</button>
+  </form>
+
+  <div class="done" id="done" aria-live="polite">
+    <h3>Prontinho, <span id="d-nome"></span><span class="dot">!</span></h3>
+    <p>Sua mensagem já está escrita. Toque no botão para enviar no WhatsApp da Isso!.</p>
+    <a class="btn" id="d-link" href="#" target="_blank" rel="noopener">Abrir o WhatsApp</a>
+    <button class="btn ghost" type="button" id="d-copy">Copiar mensagem</button>
+    <p class="note" id="d-note"></p>
+  </div>
+</dialog>
+
+<script>
+{
+  // Número do WhatsApp da agência: só dígitos, com 55 + DDD. Ex.: "5531999999999"
+  const WHATSAPP = "";
+
+  const pop = document.getElementById("pop");
+  const f = document.getElementById("f");
+  const done = document.getElementById("done");
+  const zap = document.getElementById("zap");
+  let lastMsg = "";
+
+  const open = () => { f.hidden = false; done.classList.remove("on"); pop.showModal(); setTimeout(() => document.getElementById("nome").focus(), 50); };
+  document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", open));
+  pop.querySelector("[data-close]").addEventListener("click", () => pop.close());
+  pop.addEventListener("click", e => { if (e.target === pop) pop.close(); });
+
+  zap.addEventListener("input", () => {
+    const d = zap.value.replace(/\D/g, "").slice(0, 11);
+    let v = d;
+    if (d.length > 2) v = "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length > 7) v = "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4);
+    zap.value = v;
+  });
+
+  try {
+    const saved = JSON.parse(localStorage.getItem("isso-lead") || "{}");
+    ["nome", "zap", "empresa"].forEach(k => { if (saved[k]) document.getElementById(k).value = saved[k]; });
+  } catch (e) {}
+
+  f.querySelectorAll("input,select").forEach(el => el.addEventListener("input", () => el.closest(".fld")?.classList.remove("err")));
+
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const val = id => document.getElementById(id).value.trim();
+    const checks = {
+      nome: val("nome").length > 1,
+      zap: val("zap").replace(/\D/g, "").length >= 10,
+      seg: val("seg") !== "",
+      lgpd: document.getElementById("lgpd").checked
+    };
+    let first = null;
+    for (const [k, ok] of Object.entries(checks)) {
+      const box = f.querySelector(`[data-f="${k}"]`);
+      box.classList.toggle("err", !ok);
+      if (!ok && !first) first = box.querySelector("input,select");
+    }
+    if (first) { first.focus(); return; }
+
+    const servs = [...f.querySelectorAll("input[name=serv]:checked")].map(i => i.value);
+    const lines = [
+      "Oi, Isso! Vim pelo site e quero conversar.",
+      " ",
+      "Nome: " + val("nome"),
+      "WhatsApp: " + val("zap"),
+      val("empresa") && "Empresa: " + val("empresa"),
+      "Segmento: " + val("seg"),
+      servs.length && "Interesse: " + servs.join(", "),
+      val("obs") && "Sobre o negócio: " + val("obs")
+    ].filter(x => x !== false && x !== "");
+    lastMsg = lines.join("\n");
+
+    try { localStorage.setItem("isso-lead", JSON.stringify({ nome: val("nome"), zap: val("zap"), empresa: val("empresa") })); } catch (e) {}
+
+    const base = WHATSAPP ? "https://wa.me/" + WHATSAPP : "https://wa.me/";
+    document.getElementById("d-link").href = base + "?text=" + encodeURIComponent(lastMsg);
+    document.getElementById("d-nome").textContent = val("nome").split(" ")[0];
+    document.getElementById("d-note").textContent = WHATSAPP ? "" : "Número da agência ainda não configurado: o WhatsApp vai pedir para escolher o contato.";
+    f.hidden = true;
+    done.classList.add("on");
+    document.getElementById("d-link").focus();
+  });
+
+  document.getElementById("d-copy").addEventListener("click", async e => {
+    try { await navigator.clipboard.writeText(lastMsg); e.target.textContent = "Mensagem copiada"; }
+    catch (err) { e.target.textContent = "Não deu para copiar aqui"; }
+  });
+}
+</script>
 </body>
 </html>

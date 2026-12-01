@@ -3,8 +3,7 @@
 Site institucional da Isso! Agência de Desejo (Isso Comunicação e Marketing LTDA), publicado em https://issoagenciadesejo.com.br via GitHub Pages.
 
 ## Arquivos
-- `index.html` — página única
-- `styles.css` — estilos
+- `index.html` — página única (estilos e script embutidos), seguindo o manual da marca Isso!
 - `favicon.svg` — ícone da aba
 - `CNAME` — domínio próprio para o GitHub Pages
 
