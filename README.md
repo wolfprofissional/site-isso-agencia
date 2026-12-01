@@ -7,6 +7,14 @@ Site institucional da Isso! Agência de Desejo (Isso Comunicação e Marketing L
 - `favicon.svg` — ícone da aba
 - `CNAME` — domínio próprio para o GitHub Pages
 
+## Isso! CRM (`/isso-crm/`)
+- `/isso-crm/` — painel (abre na última aba usada)
+- `/isso-crm/funil/`, `/isso-crm/retornos/`, `/isso-crm/resultados/` — abas do painel
+- `/isso-crm/cadastro/` — criar conta · `/isso-crm/entrar/` — login
+- `/isso-crm/cadastro/dentistas/`, `/medicos/`, `/estetica/`, `/veterinarios/`, `/agencias/` — cadastro já no perfil certo
+- Convites da equipe: `/isso-crm/cadastro/?convite=...`
+- Configuração (Supabase, WhatsApp, dias de teste): `isso-crm/js/config.js`. Sem `SUPABASE_URL`, roda em modo demonstração, com dados salvos só no navegador.
+
 ## Publicação
 GitHub Pages servindo a branch `main`, pasta raiz. Qualquer commit na `main` atualiza o site em 1–2 minutos.
 
