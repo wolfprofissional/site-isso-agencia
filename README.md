@@ -9,6 +9,9 @@ Site institucional da Isso! Agência de Desejo (Isso Comunicação e Marketing L
 - `assets/og.png` — imagem de compartilhamento (WhatsApp, redes)
 - `CNAME` — domínio próprio para o GitHub Pages
 
+## Landing page do CRM (`/crm/`)
+- `crm/index.html` — página de venda do Isso! CRM, com animações (respeita “reduzir movimento” do sistema). Para trocar o botão “Falar com a gente” do Instagram para o WhatsApp, preencha `WHATSAPP` no script do fim do arquivo.
+
 ## Isso! CRM (`/isso-crm/`)
 - `/isso-crm/` — painel (abre na última aba usada)
 - `/isso-crm/funil/`, `/isso-crm/retornos/`, `/isso-crm/resultados/` — abas do painel

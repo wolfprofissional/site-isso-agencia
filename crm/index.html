@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Isso! CRM · O CRM de quem atende pelo WhatsApp</title>
+<meta name="description" content="Organize quem chega pelo WhatsApp e pelo Instagram, saiba quem precisa de retorno hoje e veja quanto seu negócio fatura. Para dentistas, médicos, estética, veterinárias e agências.">
+<link rel="canonical" href="https://issoagenciadesejo.com.br/crm/">
+<meta property="og:title" content="Isso! CRM · Cada contato no lugar certo">
+<meta property="og:description" content="O CRM de quem atende pelo WhatsApp. Do primeiro “oi” até o tratamento fechado.">
+<meta property="og:url" content="https://issoagenciadesejo.com.br/crm/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://issoagenciadesejo.com.br/assets/og.png">
+<meta name="theme-color" content="#141416">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#141416;--g2:#26252a;--g3:#3a383f;--r:#c8382b;--rc:#e8604f;--rs:#f6e1dc;
+  --p1:#bdb6aa;--p2:#d9d3c8;--p3:#e8e3da;--m:#f3f0ea;--pa:#fffdf9;
+  --t2:#4a4650;--t3:#7d7880;--v:#1f7a4a;--vs:#e3f1e8;--a:#8a5a00;--as:#f8ecd2;
+  --tit:"Fraunces",Georgia,serif;--txt:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--txt);font-size:16px;line-height:1.55;color:var(--g);background:var(--m);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--g);color:var(--m);padding:10px 14px;border-radius:10px;z-index:99}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--rc);outline-offset:3px;border-radius:6px}
+
+/* botões */
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-r{background:var(--rc);color:var(--g);box-shadow:0 10px 30px -10px rgba(232,96,79,.7)}
+.btn-r:hover{box-shadow:0 16px 40px -12px rgba(232,96,79,.9)}
+.btn-r::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:brilho 4.5s 2s infinite}
+.btn-l{color:var(--m);border:1.5px solid var(--g3)}
+.btn-l:hover{border-color:var(--p1)}
+.btn-g{background:var(--g);color:var(--m)}
+.btn-pa{background:var(--pa);color:var(--g)}
+.seta{transition:transform .25s var(--ease)}
+a:hover .seta{transform:translateX(4px)}
+@keyframes brilho{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+/* topo */
+.top{position:sticky;top:0;z-index:50;background:rgba(20,20,22,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--m);border-bottom:1px solid rgba(255,255,255,.06);transition:padding .3s}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca span{font-size:11px;letter-spacing:3px;color:var(--p1);font-weight:700;padding-top:6px}
+.top nav{display:flex;gap:24px;font-weight:600;font-size:15px}
+.top nav a{text-decoration:none;color:var(--p2);position:relative}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--rc);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.top nav a:hover{color:var(--m)}
+.top nav a:hover::after{transform:scaleX(1)}
+.flex1{flex:1}
+.entrar{text-decoration:none;font-weight:600;font-size:15px;color:var(--m)}
+.top .btn{min-height:44px;padding:10px 20px;font-size:15px}
+
+/* hero */
+.hero{background:var(--g);color:var(--m);position:relative;overflow:hidden;padding:72px 0 110px}
+.brilho{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;pointer-events:none}
+.b1{width:520px;height:520px;background:#c8382b;top:-180px;right:-120px;animation:flutua 14s ease-in-out infinite}
+.b2{width:380px;height:380px;background:#6d2a24;bottom:-160px;left:-100px;animation:flutua 18s ease-in-out infinite reverse}
+@keyframes flutua{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,40px) scale(1.12)}}
+.hero .wrap{position:relative;display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.hero-txt{flex:1 1 460px;display:flex;flex-direction:column;gap:24px}
+.kicker{font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--rc)}
+.h1{font-family:var(--tit);font-weight:500;font-size:clamp(42px,5.4vw,68px);line-height:1.03;letter-spacing:-.02em}
+.h1 .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:sobe .8s var(--ease) forwards}
+.bang{color:var(--rc);display:inline-block}
+.h1 .bang{animation:sobe .8s var(--ease) forwards,pula 2.6s 2s ease-in-out infinite;opacity:0}
+@keyframes sobe{to{opacity:1;transform:none}}
+@keyframes pula{0%,80%,100%{transform:translateY(0) rotate(0)}86%{transform:translateY(-14px) rotate(8deg)}92%{transform:translateY(0) rotate(-3deg)}}
+.hero-sub{font-size:19px;color:var(--p2);max-width:540px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.selos{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--p1)}
+.selos span{display:inline-flex;align-items:center;gap:6px}
+.selos svg{color:var(--rc)}
+.fade{opacity:0;animation:sobe .9s var(--ease) forwards}
+
+/* mock do produto */
+.mock{flex:1 1 480px;background:var(--m);color:var(--g);border-radius:24px;padding:18px;box-shadow:0 40px 90px -20px rgba(0,0,0,.6);transform:perspective(1400px) rotateY(-8deg) rotateX(4deg);transition:transform .6s var(--ease);opacity:0;animation:entra 1.1s .5s var(--ease) forwards;position:relative}
+.mock:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
+@keyframes entra{from{opacity:0;transform:perspective(1400px) rotateY(-20deg) rotateX(10deg) translateY(40px)}to{opacity:1;transform:perspective(1400px) rotateY(-8deg) rotateX(4deg)}}
+.mk-top{display:flex;gap:8px;align-items:center;margin-bottom:14px;font-size:12px}
+.mk-top b{font-family:var(--tit);font-size:18px;font-weight:500}
+.mk-top em{font-style:normal;color:var(--t3);font-weight:600}
+.mk-novo{background:var(--g);color:var(--m);padding:6px 11px;border-radius:999px;font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.col{background:var(--p3);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:190px}
+.col.ok{background:var(--vs)}
+.col h4{margin:0;font-size:12px;color:var(--t2);display:flex;justify-content:space-between}
+.col.ok h4{color:var(--v)}
+.cd{background:var(--pa);border-radius:10px;padding:9px 10px;box-shadow:0 1px 2px rgba(20,20,22,.06);transition:transform .5s var(--ease),opacity .5s var(--ease),box-shadow .3s}
+.cd p{font-size:13px;font-weight:700;line-height:1.3}
+.cd small{display:block;font-size:11.5px;color:var(--t3);line-height:1.3}
+.cd.ret{box-shadow:inset 3px 0 0 var(--a)}
+.cd.ret small{color:var(--a);font-weight:700}
+.cd.din small{color:var(--v);font-weight:700}
+.cd.in{animation:pop .6s var(--ease)}
+.cd.sai{opacity:0;transform:translateX(40px) scale(.95)}
+@keyframes pop{0%{opacity:0;transform:translateY(-14px) scale(.9)}60%{transform:translateY(2px) scale(1.02)}100%{opacity:1;transform:none}}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.kpi{background:var(--pa);border-radius:12px;padding:10px 12px}
+.kpi span{display:block;font-size:11.5px;color:var(--t3);font-weight:600}
+.kpi b{font-size:20px;font-variant-numeric:tabular-nums}
+.toast{position:absolute;right:-14px;top:-18px;background:var(--pa);color:var(--g);border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 18px 40px -10px rgba(0,0,0,.45);font-size:13px;font-weight:600;opacity:0;transform:translateY(10px) scale(.95);transition:all .5s var(--ease)}
+.toast.on{opacity:1;transform:none}
+.toast i{width:30px;height:30px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;color:#fff;font-style:normal}
+.ilustra{font-size:11px;color:var(--t3);text-align:center;margin-top:10px}
+
+/* faixa que corre */
+.faixa{background:var(--rc);color:var(--g);overflow:hidden;padding:16px 0;border-block:1px solid rgba(0,0,0,.1)}
+.faixa-in{display:flex;gap:36px;width:max-content;animation:corre 32s linear infinite;font-family:var(--tit);font-size:26px;white-space:nowrap}
+.faixa-in span{display:inline-flex;align-items:center;gap:36px}
+.faixa-in span::after{content:"!";font-weight:700;color:var(--pa)}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* seções */
+.sec{padding:110px 0}
+.claro{background:var(--pa);border-block:1px solid var(--p3)}
+.escuro{background:var(--g);color:var(--m)}
+.cab{display:flex;flex-direction:column;gap:12px;margin-bottom:48px;max-width:780px}
+.cab .kicker{color:var(--r)}
+.escuro .cab .kicker{color:var(--rc)}
+.h2{font-family:var(--tit);font-weight:500;font-size:clamp(34px,4vw,50px);line-height:1.08;letter-spacing:-.015em}
+.lead{font-size:18px;color:var(--t2)}
+.escuro .lead{color:var(--p2)}
+.grade{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.cartao{background:var(--pa);border:1px solid var(--p3);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:10px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.cartao:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(20,20,22,.35);border-color:var(--p2)}
+.cartao h3{font-size:20px}
+.cartao p{color:var(--t2)}
+.dor .cartao{position:relative;overflow:hidden}
+.dor .num{font-family:var(--tit);font-size:15px;color:var(--r);font-weight:600}
+.dor .cartao::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--rc);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.dor .cartao.vis::before{transform:scaleX(1)}
+
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px;position:relative}
+.linha{position:absolute;top:34px;left:40px;right:40px;height:2px;background:var(--p3);overflow:hidden}
+.linha i{position:absolute;inset:0;background:var(--rc);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease)}
+.passos.vis .linha i{transform:scaleX(1)}
+.passo{display:flex;flex-direction:column;gap:12px;position:relative}
+.bolinha{width:68px;height:68px;border-radius:50%;background:var(--g);color:var(--m);display:grid;place-items:center;font-family:var(--tit);font-size:32px;box-shadow:0 0 0 8px var(--pa);transition:background .4s,transform .4s var(--ease)}
+.passo:hover .bolinha{background:var(--r);transform:scale(1.08) rotate(-6deg)}
+.passo h3{font-size:22px}
+.passo p{color:var(--t2)}
+
+/* recursos */
+.ic{width:52px;height:52px;border-radius:16px;background:var(--rs);display:grid;place-items:center;color:var(--r);transition:transform .4s var(--ease),background .4s,color .4s}
+.cartao:hover .ic{transform:rotate(-8deg) scale(1.08);background:var(--r);color:var(--pa)}
+.ic svg path,.ic svg rect,.ic svg circle{stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset 1.4s var(--ease)}
+.vis .ic svg path,.vis .ic svg rect,.vis .ic svg circle{stroke-dashoffset:0}
+
+/* para quem */
+.nichos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.nicho{text-decoration:none;background:var(--g2);border:1px solid var(--g3);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;transition:transform .35s var(--ease),border-color .35s}
+.nicho::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(232,96,79,.35),transparent 70%);left:var(--x,50%);top:var(--y,50%);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s;pointer-events:none}
+.nicho:hover{transform:translateY(-6px);border-color:var(--rc)}
+.nicho:hover::before{opacity:1}
+.nicho h3{font-size:21px;position:relative}
+.nicho p{color:var(--p1);font-size:15px;position:relative;flex:1}
+.nicho .ir{color:var(--rc);font-weight:700;font-size:15px;position:relative}
+.nicho svg{color:var(--rc);position:relative}
+
+/* dúvidas */
+.faq{display:flex;flex-direction:column;gap:12px;max-width:860px}
+.faq details{background:var(--pa);border:1px solid var(--p3);border-radius:18px;padding:0 24px;transition:border-color .3s,box-shadow .3s}
+.faq details[open]{border-color:var(--p2);box-shadow:0 16px 40px -24px rgba(20,20,22,.3)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700;font-size:18px;padding:22px 0;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.mais{width:32px;height:32px;flex:none;border-radius:50%;background:var(--rs);color:var(--r);display:grid;place-items:center;transition:transform .35s var(--ease),background .3s}
+details[open] .mais{transform:rotate(45deg);background:var(--r);color:var(--pa)}
+.resp{overflow:hidden;transition:height .4s var(--ease)}
+.resp p{color:var(--t2);padding-bottom:22px}
+
+/* chamada final */
+.final{background:var(--r);color:var(--pa);text-align:center;position:relative;overflow:hidden}
+.final .wrap{display:flex;flex-direction:column;align-items:center;gap:24px;position:relative}
+.final .h2{font-size:clamp(36px,5vw,60px);max-width:860px}
+.final p{font-size:19px;max-width:620px}
+.gigante{position:absolute;font-family:var(--tit);font-size:min(40vw,520px);line-height:.8;color:rgba(255,255,255,.07);bottom:-.15em;right:-.05em;pointer-events:none;user-select:none}
+.gigante span{display:inline-block;animation:pula 3s ease-in-out infinite}
+
+/* rodapé */
+.rod{background:var(--g);color:var(--p1);padding:44px 0;font-size:14px}
+.rod .wrap{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.rod a{color:var(--p2)}
+
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.vis{opacity:1;transform:none}
+
+@media (max-width:900px){.top nav{display:none}.mock{transform:none;animation-name:entra-m}.mock:hover{transform:none}.toast{right:8px}}
+@keyframes entra-m{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media (max-width:640px){.top .btn{padding:10px 16px;font-size:14px}.sec{padding:72px 0}.hero{padding:48px 0 80px}.entrar{display:none}.linha{display:none}.cols{gap:6px}.col{padding:7px}.kpi b{font-size:16px}.faixa-in{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.rv,.h1 .w,.h1 .bang,.fade,.mock{opacity:1 !important;transform:none !important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="/" aria-label="Isso! Agência de Desejo, início"><img src="/assets/logo-negativa.svg" alt="isso!" width="80" height="30"><span>CRM</span></a>
+    <nav aria-label="Principal">
+      <a href="#como">Como funciona</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#para-quem">Para quem</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <span class="flex1"></span>
+    <a class="entrar" href="/isso-crm/entrar/">Entrar</a>
+    <a class="btn btn-r" href="/isso-crm/cadastro/">Criar minha conta</a>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero">
+  <div class="brilho b1" aria-hidden="true"></div>
+  <div class="brilho b2" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-txt">
+      <p class="kicker fade" style="animation-delay:.1s">O CRM de quem atende pelo WhatsApp</p>
+      <h1 class="h1" aria-label="Cada contato no lugar certo. Cada venda à vista. É isso!">
+        <span aria-hidden="true" id="titulo"></span>
+      </h1>
+      <p class="hero-sub fade" style="animation-delay:1.1s">Do primeiro “oi, quanto custa?” até o tratamento fechado: organize quem chega pelo WhatsApp e pelo Instagram, saiba quem precisa de retorno hoje e veja quanto seu negócio fatura, de onde vêm os clientes e o que mais vende.</p>
+      <div class="acts fade" style="animation-delay:1.3s">
+        <a class="btn btn-r" href="/isso-crm/cadastro/">Criar minha conta <span class="seta" aria-hidden="true">→</span></a>
+        <a class="btn btn-l" href="#como">Ver como funciona</a>
+      </div>
+      <div class="selos fade" style="animation-delay:1.5s">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Conta em 2 minutos</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Celular e computador</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Nada para instalar</span>
+      </div>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="toast" id="toast"><i>✓</i><span id="toast-txt">Retorno de hoje: Juliana C.</span></div>
+      <div class="mk-top"><b>isso<span class="bang">!</span></b><em>Funil · Clínica Sorriso</em><span class="flex1"></span><span class="mk-novo">+ Novo paciente</span></div>
+      <div class="cols">
+        <div class="col" id="c-novo"><h4>Novos <span id="n-novo">2</span></h4>
+          <div class="cd"><p>Ana Paula</p><small>Clareamento · Instagram</small></div>
+          <div class="cd"><p>Ricardo M.</p><small>Implante · Google</small></div>
+        </div>
+        <div class="col" id="c-aval"><h4>Avaliação <span id="n-aval">2</span></h4>
+          <div class="cd ret"><p>Juliana C.</p><small>Retorno hoje</small></div>
+          <div class="cd" id="mover"><p>Marcos L.</p><small>Orçamento R$ 3.600</small></div>
+        </div>
+        <div class="col ok" id="c-fech"><h4>Fechou <span id="n-fech">2</span></h4>
+          <div class="cd din"><p>Fernanda R.</p><small>R$ 4.800</small></div>
+          <div class="cd din"><p>Carla T.</p><small>R$ 1.200</small></div>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span>Faturamento do mês</span><b id="k-fat">R$ 0</b></div>
+        <div class="kpi"><span>Conversão</span><b id="k-conv">0%</b></div>
+        <div class="kpi"><span>Melhor origem</span><b>Indicação</b></div>
+      </div>
+      <p class="ilustra">Exemplo ilustrativo</p>
+    </div>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true">
+  <div class="faixa-in">
+    <span>Dentistas</span><span>Médicos</span><span>Estética</span><span>Veterinárias</span><span>Agências</span><span>Odontopediatria</span><span>Atendimento a domicílio</span><span>Pediatria</span>
+    <span>Dentistas</span><span>Médicos</span><span>Estética</span><span>Veterinárias</span><span>Agências</span><span>Odontopediatria</span><span>Atendimento a domicílio</span><span>Pediatria</span>
+  </div>
+</div>
+
+<section class="sec dor">
+  <div class="wrap">
+    <div class="cab rv"><h2 class="h2">O paciente chamou no WhatsApp… e depois ninguém lembrou de responder?</h2></div>
+    <div class="grade g3">
+      <div class="cartao rv"><span class="num">01</span><h3>Conversas perdidas</h3><p>Os contatos se misturam com mensagens de família, fornecedor e grupo. Quem pediu orçamento some no meio da tela.</p></div>
+      <div class="cartao rv" style="--d:.12s"><span class="num">02</span><h3>Retornos esquecidos</h3><p>“Vou pensar e te aviso.” Sem lembrete, aquela pessoa interessada esfria e fecha com outro.</p></div>
+      <div class="cartao rv" style="--d:.24s"><span class="num">03</span><h3>Números no escuro</h3><p>Quanto entrou no mês? O Instagram traz cliente? O anúncio está se pagando? Sem dado, a decisão é no chute.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec claro" id="como">
+  <div class="wrap">
+    <div class="cab rv"><p class="kicker">Como funciona</p><h2 class="h2">Simples como deve ser.</h2></div>
+    <div class="passos rv" id="passos">
+      <div class="linha" aria-hidden="true"><i></i></div>
+      <div class="passo"><span class="bolinha">1</span><h3>Anote em 10 segundos</h3><p>Chegou mensagem? Nome, WhatsApp e de onde veio. Pronto: a pessoa já está no seu funil.</p></div>
+      <div class="passo"><span class="bolinha">2</span><h3>Acompanhe até fechar</h3><p>Arraste de etapa em etapa, chame no WhatsApp com um toque e agende o próximo retorno. O sistema te lembra.</p></div>
+      <div class="passo"><span class="bolinha">3</span><h3>Veja o resultado</h3><p>Faturamento por dia, semana e mês, conversão de cada etapa e de onde vêm os clientes que mais compram.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="recursos">
+  <div class="wrap">
+    <div class="cab rv"><p class="kicker">Recursos</p><h2 class="h2">Tudo o que você precisa. Nada que te atrapalhe.</h2></div>
+    <div class="grade g3">
+      <div class="cartao rv"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span><h3>Funil visual</h3><p>Cada pessoa num cartão, da primeira mensagem ao fechamento. Você vê o que está parado num piscar de olhos.</p></div>
+      <div class="cartao rv" style="--d:.1s"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Retornos do dia</h3><p>A lista de quem você precisa chamar hoje, com mensagem pronta para mandar no WhatsApp.</p></div>
+      <div class="cartao rv" style="--d:.2s"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Resultados completos</h3><p>Faturamento, ticket médio, conversão por etapa, origem dos clientes, motivos de perda e retorno dos anúncios.</p></div>
+      <div class="cartao rv"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><h3>Ficha completa</h3><p>Dados de cada pessoa organizados para consultar depois. O endereço se preenche sozinho pelo CEP.</p></div>
+      <div class="cartao rv" style="--d:.1s"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 15.3c1.6.7 2.6 2.3 3 4.7"/></svg></span><h3>Equipe junto</h3><p>Convide a recepção ou a secretária com um link. Todo mundo vê e preenche os mesmos dados.</p></div>
+      <div class="cartao rv" style="--d:.2s"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3 3 3-3"/></svg></span><h3>Relatório em PDF</h3><p>Exporte os resultados ou copie um resumo pronto para mandar ao sócio ou ao gestor de tráfego.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec escuro" id="para-quem">
+  <div class="wrap">
+    <div class="cab rv"><p class="kicker">Para quem é</p><h2 class="h2">Feito na medida do seu negócio.</h2><p class="lead">Na hora do cadastro você escolhe sua área, e o CRM já chega com as etapas, os termos e as mensagens do seu dia a dia.</p></div>
+    <div class="nichos">
+      <a class="nicho rv" href="/isso-crm/cadastro/dentistas/"><h3>Dentistas</h3><p>Da avaliação ao orçamento fechado. Também para odontopediatria e atendimento a domicílio.</p><span class="ir">Criar conta <span class="seta" aria-hidden="true">→</span></span></a>
+      <a class="nicho rv" style="--d:.08s" href="/isso-crm/cadastro/medicos/"><h3>Médicos</h3><p>Consultas, procedimentos e retornos, inclusive pediatria e consultórios particulares.</p><span class="ir">Criar conta <span class="seta" aria-hidden="true">→</span></span></a>
+      <a class="nicho rv" style="--d:.16s" href="/isso-crm/cadastro/estetica/"><h3>Estética</h3><p>Pacotes, sessões e clientes que voltam. Ideal para clínicas e profissionais autônomas.</p><span class="ir">Criar conta <span class="seta" aria-hidden="true">→</span></span></a>
+      <a class="nicho rv" style="--d:.24s" href="/isso-crm/cadastro/veterinarios/"><h3>Veterinárias</h3><p>Tutor e pet na mesma ficha: espécie, raça, vacinas e retornos.</p><span class="ir">Criar conta <span class="seta" aria-hidden="true">→</span></span></a>
+      <a class="nicho rv" style="--d:.32s" href="/isso-crm/cadastro/agencias/"><h3>Agências</h3><p>Leads, reuniões, propostas e contratos de marketing digital num só lugar.</p><span class="ir">Criar conta <span class="seta" aria-hidden="true">→</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="duvidas">
+  <div class="wrap">
+    <div class="cab rv"><p class="kicker">Dúvidas</p><h2 class="h2">Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details class="rv"><summary>Preciso instalar alguma coisa?<span class="mais" aria-hidden="true">+</span></summary><div class="resp"><p>Não. O Isso! CRM funciona pelo navegador, no celular e no computador. É só criar a conta e começar.</p></div></details>
+      <details class="rv"><summary>Ele manda mensagens no WhatsApp sozinho?<span class="mais" aria-hidden="true">+</span></summary><div class="resp"><p>Não. Ele abre a conversa no seu WhatsApp com a mensagem pronta, e você decide se envia. Assim seu número continua seguro e com a sua cara.</p></div></details>
+      <details class="rv"><summary>Posso colocar minha equipe?<span class="mais" aria-hidden="true">+</span></summary><div class="resp"><p>Pode. Você convida a recepção, a secretária ou sócios com um link, e todos veem e preenchem os mesmos dados.</p></div></details>
+      <details class="rv"><summary>Os dados dos meus pacientes ficam seguros?<span class="mais" aria-hidden="true">+</span></summary><div class="resp"><p>Sim. Cada conta só enxerga os próprios dados, a conexão é criptografada e seguimos a LGPD. Os dados são seus: não vendemos e não usamos para publicidade. Leia a <a href="/isso-crm/privacidade/">política de privacidade</a>.</p></div></details>
+      <details class="rv"><summary>Quanto custa?<span class="mais" aria-hidden="true">+</span></summary><div class="resp"><p>O plano é mensal e combinado de acordo com o tamanho do seu negócio. Fale com a gente para conhecer as opções.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec final">
+  <div class="gigante" aria-hidden="true">isso<span>!</span></div>
+  <div class="wrap">
+    <h2 class="h2 rv">Pronto para não perder mais nenhum contato?</h2>
+    <p class="rv" style="--d:.1s">Crie sua conta em 2 minutos e organize hoje mesmo quem chegou pelo WhatsApp.</p>
+    <div class="acts rv" style="--d:.2s;justify-content:center">
+      <a class="btn btn-g" href="/isso-crm/cadastro/">Criar minha conta <span class="seta" aria-hidden="true">→</span></a>
+      <a class="btn btn-pa" id="contato" href="https://ig.me/m/isso.agenciadedesejo" target="_blank" rel="noopener">Falar com a gente</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rod">
+  <div class="wrap">
+    <a href="/" aria-label="Isso! Agência de Desejo"><img src="/assets/logo-negativa.svg" alt="isso!" width="64" height="24"></a>
+    <span>Isso! CRM · um produto da Isso! Agência de Desejo · Lagoa Santa, MG</span>
+    <span class="flex1"></span>
+    <a href="/isso-crm/termos/">Termos de uso</a>
+    <a href="/isso-crm/privacidade/">Privacidade</a>
+    <a href="https://instagram.com/isso.agenciadedesejo" target="_blank" rel="noopener">@isso.agenciadedesejo</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Número de WhatsApp da agência (só dígitos, com DDI e DDD, ex.: 5531999999999).
+  // Vazio: o botão "Falar com a gente" abre o Direct do Instagram.
+  const WHATSAPP = "";
+  if (WHATSAPP) document.getElementById('contato').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá! Quero conhecer o Isso! CRM.');
+
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Título palavra por palavra
+  const frase = 'Cada contato no lugar certo. Cada venda à vista. É isso';
+  const t = document.getElementById('titulo');
+  frase.split(' ').forEach((p, i) => {
+    const s = document.createElement('span');
+    s.className = 'w'; s.textContent = p; s.style.animationDelay = (0.15 + i * 0.06) + 's';
+    t.appendChild(s); t.appendChild(document.createTextNode(' '));
+  });
+  t.lastChild.remove();
+  // a exclamação fica grudada no "isso", sem quebrar linha
+  const ultima = t.lastChild;
+  const junto = document.createElement('span'); junto.style.whiteSpace = 'nowrap';
+  t.replaceChild(junto, ultima); junto.appendChild(ultima);
+  const b = document.createElement('span');
+  b.className = 'bang'; b.textContent = '!'; b.style.animationDelay = (0.15 + frase.split(' ').length * 0.06) + 's';
+  junto.appendChild(b);
+
+  // Revelar ao rolar
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv, .dor .cartao, #recursos .cartao').forEach(el => calmo ? el.classList.add('vis') : io.observe(el));
+
+  // Brilho que segue o mouse nos cartões de nicho
+  document.querySelectorAll('.nicho').forEach(n => n.addEventListener('pointermove', e => {
+    const r = n.getBoundingClientRect();
+    n.style.setProperty('--x', (e.clientX - r.left) + 'px'); n.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  }));
+
+  // Perguntas abrindo com suavidade
+  document.querySelectorAll('.faq details').forEach(d => {
+    const s = d.querySelector('summary'), r = d.querySelector('.resp');
+    s.addEventListener('click', ev => {
+      if (calmo) return;
+      ev.preventDefault();
+      if (d.open) {
+        r.style.height = r.scrollHeight + 'px';
+        requestAnimationFrame(() => { r.style.height = '0px'; });
+        setTimeout(() => { d.open = false; r.style.height = ''; }, 380);
+      } else {
+        d.open = true; r.style.height = '0px';
+        requestAnimationFrame(() => { r.style.height = r.scrollHeight + 'px'; });
+        setTimeout(() => { r.style.height = ''; }, 420);
+      }
+    });
+  });
+
+  // Contadores do mock
+  const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+  const conta = (el, de, ate, fmt, ms = 1400) => {
+    if (calmo) { el.textContent = fmt(ate); return; }
+    const t0 = performance.now();
+    const passo = now => { const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(de + (ate - de) * e); if (p < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  };
+  let fat = 18400, conv = 29;
+  const kFat = document.getElementById('k-fat'), kConv = document.getElementById('k-conv');
+  setTimeout(() => { conta(kFat, 0, fat, brl); conta(kConv, 0, conv, v => Math.round(v) + '%'); }, 1200);
+  if (calmo) return;
+
+  // O funil "vivo": chega gente nova e alguém fecha
+  const novos = [['Beatriz S.', 'Lentes · Indicação'], ['Paulo H.', 'Aparelho · Site'], ['Lívia M.', 'Clareamento · Instagram'], ['Rafael C.', 'Implante · Indicação']];
+  const fechados = [['Marcos L.', 3600], ['Ana Paula', 1500], ['Ricardo M.', 5200], ['Juliana C.', 2400]];
+  const cNovo = document.getElementById('c-novo'), cAval = document.getElementById('c-aval'), cFech = document.getElementById('c-fech');
+  const nN = document.getElementById('n-novo'), nA = document.getElementById('n-aval'), nF = document.getElementById('n-fech');
+  const toast = document.getElementById('toast'), tTxt = document.getElementById('toast-txt');
+  const card = (nome, sub, cls = '') => { const d = document.createElement('div'); d.className = 'cd in ' + cls; d.innerHTML = '<p></p><small></small>'; d.querySelector('p').textContent = nome; d.querySelector('small').textContent = sub; return d; };
+  const limita = (col, max) => { const cs = col.querySelectorAll('.cd'); if (cs.length > max) cs[cs.length - 1].remove(); };
+  const avisa = txt => { tTxt.textContent = txt; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 2600); };
+  let i = 0, nNovo = 2, nAval = 2, nFech = 2;
+
+  setInterval(() => {
+    if (document.hidden) return;
+    const fase = i % 2;
+    if (fase === 0) {
+      const [nome, sub] = novos[(i / 2) % novos.length];
+      cNovo.insertBefore(card(nome, sub), cNovo.children[1]); limita(cNovo, 3);
+      nN.textContent = ++nNovo;
+      avisa('Novo contato no WhatsApp: ' + nome);
+    } else {
+      const alvo = cAval.querySelectorAll('.cd')[cAval.querySelectorAll('.cd').length - 1];
+      const [nome, valor] = fechados[((i - 1) / 2) % fechados.length];
+      if (alvo) { alvo.classList.add('sai'); }
+      setTimeout(() => {
+        alvo && alvo.remove();
+        cFech.insertBefore(card(nome, brl(valor), 'din'), cFech.children[1]); limita(cFech, 3);
+        nF.textContent = ++nFech;
+        const ant = fat; fat += valor; conta(kFat, ant, fat, brl, 900);
+        const antC = conv; conv = Math.min(38, conv + 1); conta(kConv, antC, conv, v => Math.round(v) + '%', 900);
+        const novoAval = cNovo.querySelectorAll('.cd')[cNovo.querySelectorAll('.cd').length - 1];
+        if (novoAval) { const nome2 = novoAval.querySelector('p').textContent; novoAval.remove(); cAval.insertBefore(card(nome2, 'Avaliação marcada'), cAval.children[1]); limita(cAval, 3); nN.textContent = --nNovo; nA.textContent = nAval; }
+        avisa('Fechou! ' + nome + ' · ' + brl(valor));
+      }, 520);
+    }
+    i++;
+  }, 3200);
+})();
+</script>
+</body>
+</html>
