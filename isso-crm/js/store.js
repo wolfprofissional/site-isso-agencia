@@ -29,13 +29,28 @@ export async function createStore() {
 // ---------------------------------------------------------------------
 //  SUPABASE
 // ---------------------------------------------------------------------
+// Biblioteca do Supabase: versão fixa e três endereços. Se um sair do ar, tenta o próximo.
+const SUPABASE_JS = '2.120.0';
+const FONTES_SUPABASE = [
+  `https://esm.sh/@supabase/supabase-js@${SUPABASE_JS}`,
+  `https://cdn.jsdelivr.net/npm/@supabase/supabase-js@${SUPABASE_JS}/+esm`,
+  `https://esm.run/@supabase/supabase-js@${SUPABASE_JS}`,
+];
+async function carregarSupabase() {
+  let ultimo;
+  for (const url of FONTES_SUPABASE) {
+    try { const m = await import(url); if (m.createClient) return m; } catch (e) { ultimo = e; }
+  }
+  throw new Error('Não foi possível conectar. Verifique sua internet e tente de novo.');
+}
+
 class SupabaseStore {
   demo = false;
   #c = null;
 
   async c() {
     if (!this.#c) {
-      const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+      const { createClient } = await carregarSupabase();
       this.#c = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
     }
     return this.#c;
@@ -94,6 +109,16 @@ class SupabaseStore {
   // ---------- equipe ----------
   async meuUsuario() { const c = await this.c(); const { data } = await c.auth.getUser(); return data.user ? { id: data.user.id, email: data.user.email } : null; }
   async listEquipe(cid) { const c = await this.c(); return this.#q(c.rpc('equipe_da_clinica', { cid })); }
+  async getInvest(cid, ini, fim) {
+    const c = await this.c();
+    const d = await this.#q(c.from('investimentos').select('valor').eq('clinica_id', cid).eq('ini', ini).eq('fim', fim).maybeSingle());
+    return d ? Number(d.valor) : null;
+  }
+  async setInvest(cid, ini, fim, valor) {
+    const c = await this.c();
+    if (valor > 0) await this.#q(c.from('investimentos').upsert({ clinica_id: cid, ini, fim, valor }, { onConflict: 'clinica_id,ini,fim' }));
+    else await this.#q(c.from('investimentos').delete().eq('clinica_id', cid).eq('ini', ini).eq('fim', fim));
+  }
   async listConvites(cid) {
     const c = await this.c();
     return this.#q(c.from('convites').select('id, email, papel, token, criado_em').eq('clinica_id', cid).is('aceito_em', null).order('criado_em', { ascending: false }));
@@ -226,6 +251,12 @@ class DemoStore {
   async listEquipe(cid) {
     const db = this.#prep();
     return db.membros.filter(m => m.clinica_id === cid).map(m => ({ user_id: m.email, email: m.email, papel: m.papel, criado_em: m.criado_em }));
+  }
+  async getInvest(cid, ini, fim) { const v = (this.db.investimentos || {})[`${cid}|${ini}|${fim}`]; return v ? Number(v) : null; }
+  async setInvest(cid, ini, fim, valor) {
+    const db = this.db; db.investimentos = db.investimentos || {};
+    const k = `${cid}|${ini}|${fim}`; if (valor > 0) db.investimentos[k] = valor; else delete db.investimentos[k];
+    this.#salvar();
   }
   async listConvites(cid) { return structuredClone(this.#prep().convites.filter(c => c.clinica_id === cid && !c.aceito_em)); }
   async criarConvite(cid, email, papel) {

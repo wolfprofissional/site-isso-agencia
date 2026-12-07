@@ -32,3 +32,11 @@ Registros A do domínio raiz apontando para o GitHub Pages:
 - 185.199.111.153
 
 CNAME `www` → `wolfprofissional.github.io`
+
+## Monitor (alerta de queda)
+- `.github/workflows/monitor.yml` testa a cada 30 min o site, a landing page, o login e o banco. Se falhar, abre uma issue “🔴 Isso! CRM fora do ar” (o GitHub manda e-mail) e fecha sozinha quando volta.
+- Dá para rodar na hora em Actions → Monitor do Isso! CRM → Run workflow.
+
+## Banco (Supabase)
+- SQL em `supabase/`. `schema.sql` tem tudo; os arquivos `migracao-*.sql` são as mudanças, na ordem em que foram aplicadas.
+- O investimento em anúncios (Resultados) fica na tabela `investimentos` (`migracao-investimentos.sql`).

@@ -1,0 +1,66 @@
+# Verifica a cada 30 minutos se o site, o login e o banco do Isso! CRM estão respondendo.
+# Se algo falhar, abre um aviso (issue) neste repositório e o GitHub manda e-mail.
+# Quando voltar a funcionar, o aviso é fechado sozinho.
+name: Monitor do Isso! CRM
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: https://okyiixvdizsfufcrzwkn.supabase.co
+      # chave pública (a mesma que está no site); não é segredo
+      SUPABASE_KEY: sb_publishable_2WbHDMivBA3TZhPSfexJ2Q_8eMTK61D
+      GH_TOKEN: ${{ github.token }}
+      TITULO: "🔴 Isso! CRM fora do ar"
+    steps:
+      - name: Testar site, login e banco
+        id: teste
+        run: |
+          falhas=""
+          checar () {
+            for tentativa in 1 2 3; do
+              codigo=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$@") || codigo="000"
+              case "$codigo" in 2??) return 0;; esac
+              sleep 20
+            done
+            echo "$codigo"; return 1
+          }
+          c=$(checar https://issoagenciadesejo.com.br/isso-crm/) || falhas="$falhas\n- Site do CRM respondeu $c"
+          c=$(checar https://issoagenciadesejo.com.br/crm/) || falhas="$falhas\n- Landing page respondeu $c"
+          c=$(checar -H "apikey: $SUPABASE_KEY" "$SUPABASE_URL/auth/v1/settings") || falhas="$falhas\n- Login (Supabase Auth) respondeu $c"
+          c=$(checar -X POST -H "apikey: $SUPABASE_KEY" -H "Content-Type: application/json" \
+                -d '{"t":"00000000-0000-0000-0000-000000000000"}' "$SUPABASE_URL/rest/v1/rpc/ver_convite") || falhas="$falhas\n- Banco de dados respondeu $c"
+          if [ -n "$falhas" ]; then
+            printf "Falhas:%b\n" "$falhas"
+            { echo "falhas<<FIM"; printf "%b\n" "$falhas"; echo "FIM"; } >> "$GITHUB_OUTPUT"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Tudo respondendo."
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Abrir aviso
+        if: steps.teste.outputs.ok == 'false'
+        run: |
+          aberta=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "$TITULO in:title" --json number -q '.[0].number')
+          corpo=$(printf "A verificação automática encontrou problema em %s (horário UTC):\n%s\n\nO que fazer: abra o Supabase (Settings → General) e veja se o projeto está \"Healthy\". Se estiver \"Unhealthy\", clique em **Restart project**.\n\nEste aviso fecha sozinho quando tudo voltar a responder." "$(date -u '+%d/%m/%Y %H:%M')" "${{ steps.teste.outputs.falhas }}")
+          if [ -n "$aberta" ]; then gh issue comment "$aberta" -R "$GITHUB_REPOSITORY" --body "$corpo"
+          else gh issue create -R "$GITHUB_REPOSITORY" --title "$TITULO" --body "$corpo"; fi
+          exit 1
+
+      - name: Fechar aviso
+        if: steps.teste.outputs.ok == 'true'
+        run: |
+          for n in $(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "$TITULO in:title" --json number -q '.[].number'); do
+            gh issue close "$n" -R "$GITHUB_REPOSITORY" --comment "✅ Voltou a funcionar em $(date -u '+%d/%m/%Y %H:%M') (UTC)."
+          done

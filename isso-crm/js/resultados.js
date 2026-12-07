@@ -369,9 +369,26 @@ function pipeline() {
 }
 
 // ---------- retorno do investimento em anúncios ----------
+// Investimento em anúncios: fica salvo no banco, por conta e período (antes ficava só no navegador)
 const chaveInvest = () => `isso-invest-${state.clinicaId}-${state.res.ini}-${state.res.fim}`;
+const chaveCache = () => `${state.clinicaId}|${state.res.ini}|${state.res.fim}`;
+const invCache = new Map();
+const invAtual = () => invCache.get(chaveCache()) ?? 0;
+async function carregarInvest(rerender) {
+  const k = chaveCache(); if (invCache.has(k)) return;
+  const { clinicaId: cid } = state, { ini, fim } = state.res;
+  invCache.set(k, 0);
+  try {
+    let v = await state.store.getInvest(cid, ini, fim);
+    const antigo = Number(lsGet(chaveInvest())) || 0;
+    if (v == null && antigo > 0) { await state.store.setInvest(cid, ini, fim, antigo); v = antigo; } // leva o valor antigo do navegador para o banco
+    lsSet(chaveInvest(), '');
+    invCache.set(k, v || 0);
+    if (v && k === chaveCache()) rerender();
+  } catch { invCache.delete(k); }
+}
 function investimento(t, leadsAt) {
-  const inv = Number(lsGet(chaveInvest())) || 0;
+  const inv = invAtual();
   const pagos = leadsAt.filter(l => /anúncio|instagram|google/i.test(l.origem || '')).length;
   const item = (rot, v, sub) => `<div class="inv-item"><span>${rot}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
   return `<section class="painel painel-invest">
@@ -386,7 +403,7 @@ function investimento(t, leadsAt) {
       ${item('Retorno (ROAS)', `${(t.fat / inv).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}x`, `cada R$ 1 virou ${brl(t.fat / inv)}`)}
       ${item('Lucro sobre o anúncio', brl(t.fat - inv), 'faturamento − investimento')}
     </div>
-    <p class="painel-nota">Conta com todos os atendimentos do período. ${pagos} deles vieram de Instagram, Google ou anúncios. O valor fica salvo neste navegador para este período.</p>` : ''}
+    <p class="painel-nota">Conta com todos os atendimentos do período. ${pagos} deles vieram de Instagram, Google ou anúncios. O valor fica salvo na conta, para este período, e toda a equipe vê.</p>` : ''}
   </section>`;
 }
 
@@ -413,7 +430,7 @@ function resumoTexto(t, leadsAt) {
     .map(o => [o, resumoGrupo(leadsAt.filter(l => (l.origem || 'Não informado') === o))])
     .sort((a, b) => b[1].fat - a[1].fat || b[1].at - a[1].at).slice(0, 5);
   const f = filtrosTexto();
-  const inv = Number(lsGet(chaveInvest())) || 0;
+  const inv = invAtual();
   return [
     `📊 *${clinicaAtual()?.nome || ''}* · Resultados ${titulo()}${f ? ` (${f})` : ''}`,
     '',
@@ -565,10 +582,14 @@ export function bind(rerender) {
   $('#r-origem')?.addEventListener('change', e => { r.fOrigem = e.target.value; rerender(); });
   $('#r-trat')?.addEventListener('change', e => { r.fTrat = e.target.value; rerender(); });
   $('#r-limpar')?.addEventListener('click', () => { r.fOrigem = ''; r.fTrat = ''; rerender(); });
-  $('#r-invest')?.addEventListener('change', e => {
-    const v = String(Number(e.target.value) || '');
-    if (v === (lsGet(chaveInvest()) || '')) return;
-    lsSet(chaveInvest(), v); setTimeout(rerender, 0);
+  carregarInvest(rerender);
+  $('#r-invest')?.addEventListener('change', async e => {
+    const v = Math.max(0, Number(e.target.value) || 0);
+    if (v === invAtual()) return;
+    const k = chaveCache(), antes = invAtual();
+    invCache.set(k, v); setTimeout(rerender, 0);
+    try { await state.store.setInvest(state.clinicaId, r.ini, r.fim, v); }
+    catch (err) { invCache.set(k, antes); toast('Não consegui salvar o investimento: ' + err.message, 'erro'); rerender(); }
   });
   $('#r-invest')?.addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
   $('#r-copiar')?.addEventListener('click', async () => {
