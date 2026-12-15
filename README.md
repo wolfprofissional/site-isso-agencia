@@ -21,6 +21,12 @@ Site institucional da Isso! Agência de Desejo (Isso Comunicação e Marketing L
 - `/isso-crm/termos/` e `/isso-crm/privacidade/` — termos de uso e política de privacidade (LGPD)
 - Configuração (Supabase, WhatsApp): `isso-crm/js/config.js`. Conectado ao Supabase de produção. Sem teste com prazo: só contas com status `suspensa` ficam bloqueadas.
 
+## Controle de demandas (`/demandas/`)
+- Uso interno da agência (não aparece no Google). Login com Google ou link por e-mail, pelo Supabase.
+- Só entra quem está na tabela `demandas_acessos`. Para liberar alguém, veja o fim de `supabase/demandas.sql`.
+- Os dados ficam na tabela `demandas_itens`. **Este repositório é público: não coloque nomes nem valores de clientes no código.**
+- O botão “Entrar com o Google” aparece sozinho quando o provedor Google está ligado no Supabase.
+
 ## Publicação
 GitHub Pages servindo a branch `main`, pasta raiz. Qualquer commit na `main` atualiza o site em 1–2 minutos.
 
