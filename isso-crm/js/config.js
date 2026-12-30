@@ -21,7 +21,7 @@ export const CONFIG = {
   WHATSAPP_AGENCIA: '',
 
   // Preenchidos pelo perfil da clínica (veja PERFIS abaixo)
-  SLOGAN: '', WHATSAPP_MSG: '', WHATSAPP_CONFIRMA: '', PROCEDIMENTOS: [], MOTIVOS_PERDA: [],
+  SLOGAN: '', WHATSAPP_MSG: '', WHATSAPP_CONFIRMA: '', WHATSAPP_RETORNO: '', PROCEDIMENTOS: [], MOTIVOS_PERDA: [],
 };
 
 // =====================================================================
@@ -116,6 +116,45 @@ export const PERFIS = {
     confirma: 'Olá, {nome}! Passando para confirmar sua consulta {quando} aqui no {clinica}. Podemos confirmar? 😊',
     exProc: 'Ex.: consulta particular, check-up', exObs: 'Ex.: tem plano de saúde, prefere horário à noite, quer parcelar…',
     exNota: 'Anotar (ex.: enviei o orçamento do procedimento)', pitch: 'Do “oi, tem horário pra consulta?” no WhatsApp até o tratamento fechado.',
+  },
+  pediatria: {
+    id: 'pediatria', rotulo: 'Pediatra', area: 'Pediatria', selo: 'Pediatria',
+    slogan: 'O CRM do consultório de pediatria',
+    local: 'consultório', Local: 'Consultório', localDo: 'do consultório', noLocal: 'no consultório',
+    profissionais: 'pediatras', registro: 'CRM', registroEx: 'Ex.: CRM-MG 12345',
+    retornoConsulta: true,
+    t: { pessoa: 'paciente', pessoas: 'pacientes', novo: 'Novo contato', novos: 'novos', o: 'o',
+         aval: 'consulta', avals: 'consultas', trat: 'atendimento', trats: 'atendimentos', fechado: 'realizado', fechados: 'realizados' },
+    etapas: { novo: ['Novo contato', 'Novos'], contato: ['Em conversa', 'Conversa'], agendado: ['Consulta marcada', 'Marcada'],
+              compareceu: ['Consultou', 'Consultou'], fechou: ['Em acompanhamento', 'Acompanha'], perdido: ['Não marcou', 'Não marcou'] },
+    procedimentos: ['Primeira consulta', 'Consulta de puericultura (acompanhamento)', 'Consulta de rotina', 'Retorno',
+      'Consulta por sintomas / urgência', 'Consulta pré-natal (gestante)', 'Visita domiciliar', 'Teleconsulta',
+      'Avaliação de exames', 'Orientação de amamentação', 'Introdução alimentar', 'Atestado / laudo escolar'],
+    motivos: ['Preço', 'Queria convênio', 'Não respondeu', 'Sem horário que servisse', 'Distância', 'Foi em outro pediatra', 'Era só uma dúvida', 'Outro'],
+    origens: ['WhatsApp pelo Instagram', 'WhatsApp pelo site', 'Direct do Instagram', 'Anúncio', 'Google', 'Indicação de outra família', 'Indicação de obstetra / maternidade', 'Outro'],
+    campos: [
+      F('crianca', 'Nome da criança', 'texto', { grupo: 'Criança', span: 2, ph: 'Quem vai ser atendido' }),
+      F('crianca_nasc', 'Data de nascimento', 'data', { grupo: 'Criança' }),
+      F('crianca_sexo', 'Sexo', 'opcoes', { grupo: 'Criança', opcoes: ['Menina', 'Menino'] }),
+      F('irmaos', 'Irmãos também atendidos', 'texto', { grupo: 'Criança', span: 2, ph: 'Ex.: Pedro, 6 anos' }),
+      F('parentesco', 'Quem fala com a gente', 'opcoes', { grupo: 'Responsável', opcoes: ['Mãe', 'Pai', 'Avó / avô', 'Outro responsável'] }),
+      F('email', 'E-mail', 'email', { grupo: 'Responsável' }),
+      F('cpf', 'CPF do responsável', 'cpf', { grupo: 'Responsável' }),
+      F('instagram', 'Instagram', 'insta', { grupo: 'Responsável' }),
+      F('tipo_atendimento', 'Particular ou convênio', 'opcoes', { grupo: 'Atendimento', opcoes: ['Particular', 'Convênio', 'Reembolso'] }),
+      F('convenio', 'Convênio / plano', 'texto', { grupo: 'Atendimento', ph: 'Nome do plano' }),
+      F('modalidade', 'Onde atende', 'opcoes', { grupo: 'Atendimento', opcoes: ['Consultório', 'Domiciliar', 'Teleconsulta'] }),
+      F('indicado_por', 'Indicado por', 'texto', { grupo: 'Atendimento', ph: 'Nome de quem indicou' }),
+      F('ultima_consulta', 'Última consulta', 'data', { grupo: 'Retorno da consulta' }),
+      F('frequencia', 'Retorno a cada', 'opcoes', { grupo: 'Retorno da consulta', opcoes: ['7 dias', '15 dias', '1 mês', '2 meses', '3 meses', '6 meses', '1 ano', 'Sem retorno'] }),
+      F('retorno_consulta', 'Data do retorno', 'data', { grupo: 'Retorno da consulta' }),
+      F('retorno_marcado', 'Retorno já marcado?', 'opcoes', { grupo: 'Retorno da consulta', opcoes: ['Sim', 'Não'] }),
+    ],
+    msg: 'Olá, {nome}! Tudo bem? Aqui é do consultório da {clinica} 😊 Vi sua mensagem e já vou te ajudar.',
+    confirma: 'Olá, {nome}! Passando para confirmar a consulta {quando} com a {clinica}. Podemos confirmar? 😊',
+    retorno: 'Olá, {nome}! Tudo bem? Aqui é do consultório da {clinica} 😊 Está chegando a hora do retorno {crianca}. Vamos marcar um horário?',
+    exProc: 'Ex.: primeira consulta, puericultura', exObs: 'Ex.: prefere horário de manhã, tem dois filhos, mora perto do consultório…',
+    exNota: 'Anotar (ex.: mãe pediu horário na quinta à tarde)', pitch: 'Do “oi, a doutora atende bebê?” no WhatsApp até o acompanhamento em dia.',
   },
   estetica: {
     id: 'estetica', rotulo: 'Esteticista', area: 'Estética', selo: 'Estética',
@@ -249,6 +288,7 @@ export function aplicarPerfil(id) {
   CONFIG.SLOGAN = p.slogan;
   CONFIG.WHATSAPP_MSG = p.msg;
   CONFIG.WHATSAPP_CONFIRMA = p.confirma;
+  CONFIG.WHATSAPP_RETORNO = p.retorno || p.msg;
   CONFIG.PROCEDIMENTOS = p.procedimentos;
   CONFIG.MOTIVOS_PERDA = p.motivos;
   CONFIG.ORIGENS = p.origens || ORIGENS_PADRAO;

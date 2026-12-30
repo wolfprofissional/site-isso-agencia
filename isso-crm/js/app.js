@@ -4,7 +4,7 @@
 import { CONFIG, ETAPAS, ETAPAS_ABERTAS, T, PERFIL, PERFIS, aplicarPerfil } from './config.js';
 import { createStore, lsGet, lsSet } from './store.js';
 import { state, clinicaAtual } from './state.js';
-import { $, $$, esc, hoje, diaDe, somarDias, diasEntre, ddmm, dataHora, toLocalInput, etapaNome, waLink, toast, logo, ICON } from './util.js';
+import { $, $$, esc, hoje, diaDe, somarDias, diasEntre, ddmm, dataHora, toLocalInput, etapaNome, waLink, toast, logo, ICON, somarFrequencia, frequenciaPelaIdade } from './util.js';
 import * as Funil from './funil.js';
 import * as Retornos from './retornos.js';
 import * as Resultados from './resultados.js';
@@ -184,6 +184,8 @@ function renderShell() {
       case 'avancar': if (lead) moverEtapa(lead.id, Funil.PROXIMA[lead.etapa]); break;
       case 'etapa': if (lead) moverEtapa(lead.id, a.dataset.etapa); break;
       case 'agendar': if (lead) abrirLead(lead, { etapa: 'agendado', foco: 'data_avaliacao' }); break;
+      case 'ret-marcou': if (lead) salvar(lead, { extras: { ...(lead.extras || {}), retorno_marcado: 'Sim' } }, 'Retorno marcado.'); break;
+      case 'ret-veio': if (lead) { const ex = consultaFeita(lead, hoje()); salvar(lead, { extras: ex }, ex.retorno_consulta ? `Consulta registrada. Próximo retorno: ${ddmm(ex.retorno_consulta)}.` : 'Consulta registrada.'); } break;
       case 'faltou': if (lead) salvar(lead, { etapa: 'contato', proximo_retorno: hoje(), data_avaliacao: null }, `Voltou para “Em conversa”. Remarque a ${T.aval} hoje.`); break;
     }
   });
@@ -250,7 +252,22 @@ async function moverEtapa(id, etapa) {
   const patch = { etapa };
   if (!ETAPAS_ABERTAS.includes(etapa) || etapa === 'agendado') patch.proximo_retorno = null;
   if (etapa === 'compareceu' && !lead.proximo_retorno) patch.proximo_retorno = somarDias(hoje(), 2);
+  if (PERFIL.retornoConsulta && etapa === 'compareceu') {
+    const dia = diaDe(lead.data_avaliacao) || hoje();
+    if (!lead.extras?.ultima_consulta || lead.extras.ultima_consulta < dia) patch.extras = consultaFeita(lead, dia);
+  }
   await salvar(lead, patch, etapa === 'fechou' ? `${T.Trat} ${T.fechado}. Isso!` : `Movido para “${etapaNome(etapa)}”`);
+}
+
+// pediatria: registra a consulta e calcula o próximo retorno
+function consultaFeita(lead, dia, extras = lead.extras) {
+  const ex = { ...(extras || {}) };
+  ex.ultima_consulta = dia;
+  const freq = ex.frequencia || frequenciaPelaIdade(ex.crianca_nasc);
+  if (freq) ex.frequencia = freq;
+  if (freq && freq !== 'Sem retorno') ex.retorno_consulta = somarFrequencia(dia, freq); else delete ex.retorno_consulta;
+  ex.retorno_marcado = 'Não';
+  return ex;
 }
 
 async function salvar(lead, patch, msg) {
@@ -434,6 +451,10 @@ async function enviarLead(form, lead) {
   if (etapa === 'fechou' && !(dados.valor > 0)) return falha(`Informe o valor do ${T.trat} ${T.fechado} para entrar no faturamento.`);
   if (etapa === 'perdido' && !dados.motivo_perda) return falha('Escolha o motivo.');
   if (etapa === 'agendado' && !dados.data_avaliacao) return falha(`Informe a data da ${T.aval}.`);
+  if (PERFIL.retornoConsulta && ['compareceu', 'fechou'].includes(etapa) && !dados.extras.ultima_consulta) {
+    const dia = diaDe(dados.data_avaliacao) || hoje();
+    dados.extras = dados.extras.retorno_consulta ? { ...dados.extras, ultima_consulta: dia } : consultaFeita(lead || {}, dia, dados.extras);
+  }
 
   const btn = form.querySelector('[type=submit]'); btn.disabled = true;
   try {

@@ -1,9 +1,9 @@
 // =====================================================================
 //  FUNIL
 // =====================================================================
-import { CONFIG, ETAPAS, ETAPAS_ABERTAS, T } from './config.js';
+import { CONFIG, ETAPAS, ETAPAS_ABERTAS, T, PERFIL } from './config.js';
 import { state, clinicaAtual } from './state.js';
-import { $, $$, esc, brl, brlCurto, hoje, ddmm, hora, diaDe, somarDias, diasDesde, ha, waLink, ICON, plural } from './util.js';
+import { $, $$, esc, brl, brlCurto, hoje, ddmm, hora, diaDe, somarDias, diasDesde, ha, waLink, ICON, plural, idade } from './util.js';
 
 import { textoFicha } from './ficha.js';
 
@@ -50,9 +50,11 @@ function card(l) {
       <strong class="card-nome">${esc(l.nome)}</strong>
       ${wa ? `<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener" title="${l.etapa === 'agendado' ? `Confirmar ${T.aval}` : 'Chamar'} no WhatsApp" aria-label="WhatsApp de ${esc(l.nome)}">${ICON.wa}</a>` : ''}
     </div>
+    ${PERFIL.retornoConsulta && l.extras?.crianca ? `<div class="card-crianca">${esc(l.extras.crianca)}${l.extras.crianca_nasc ? ' · ' + esc(idade(l.extras.crianca_nasc)) : ''}</div>` : ''}
     <div class="card-proc">${esc(l.procedimento || `${T.Trat} não informado`)}</div>
     <div class="card-meta">
       ${badgeRetorno(l)}
+      ${PERFIL.retornoConsulta && l.etapa !== 'perdido' && l.extras?.retorno_consulta ? `<span class="tag ${l.extras.retorno_marcado === 'Sim' ? 'tag-info' : l.extras.retorno_consulta < hoje() ? 'tag-alerta' : 'tag-retcons'}">Retorno ${l.extras.retorno_marcado === 'Sim' ? 'marcado ' : ''}${ddmm(l.extras.retorno_consulta)}</span>` : ''}
       ${l.etapa === 'fechou' && l.valor ? `<span class="valor">${brl(l.valor)}</span>` : ''}
       ${ETAPAS_ABERTAS.includes(l.etapa) && l.valor ? `<span class="orc">Orçamento ${brlCurto(l.valor)}</span>` : ''}
       ${l.etapa === 'perdido' && l.motivo_perda ? `<span class="tag">${esc(l.motivo_perda)}</span>` : ''}

@@ -2,7 +2,7 @@
 //  FICHA DO LEAD — campos extras de cada nicho (salvos em extras)
 // =====================================================================
 import { PERFIL } from './config.js';
-import { esc, $$ } from './util.js';
+import { esc, $$, hoje, idade, somarFrequencia, frequenciaPelaIdade } from './util.js';
 
 const so = v => String(v || '').replace(/\D/g, '');
 
@@ -68,7 +68,7 @@ export function renderFicha(lead) {
     let x = grupos.find(y => y.nome === g); if (!x) { x = { nome: g, campos: [] }; grupos.push(x); }
     x.campos.push(c);
   }
-  return `<details class="ficha" ${preenchidos || PERFIL.id === 'agencia' ? 'open' : ''}>
+  return `<details class="ficha" ${preenchidos || PERFIL.id === 'agencia' || PERFIL.retornoConsulta ? 'open' : ''}>
     <summary><span>Ficha completa</span><small>${preenchidos ? `${preenchidos} de ${campos.length} preenchidos` : 'opcional: tudo fica salvo para consultar depois'}</small></summary>
     ${grupos.map(g => `<fieldset class="ficha-grupo"><legend>${esc(g.nome)}</legend><div class="grid2">
       ${g.campos.map(c => {
@@ -103,6 +103,7 @@ export function validarFicha(form) {
 }
 
 export function ligarFicha(form) {
+  ligarRetornoConsulta(form);
   $$('[data-mascara]', form).forEach(el => {
     const f = MASCARA[el.dataset.mascara];
     el.addEventListener('input', () => { el.value = f(el.value); });
@@ -130,4 +131,34 @@ export function ligarFicha(form) {
 export function textoFicha(lead) {
   const ex = lead?.extras; if (!ex) return '';
   return Object.values(ex).join(' ');
+}
+
+// pediatria: mostra a idade e calcula a data do retorno sozinho
+function ligarRetornoConsulta(form) {
+  const el = k => form.elements[`x_${k}`];
+  const nasc = el('crianca_nasc'), ult = el('ultima_consulta'), freq = el('frequencia'), ret = el('retorno_consulta');
+  if (nasc) {
+    const info = document.createElement('small'); info.className = 'dica-idade';
+    nasc.after(info);
+    const mostrar = () => { const i = idade(nasc.value); info.textContent = i ? `${i}` : ''; };
+    nasc.addEventListener('input', mostrar); mostrar();
+  }
+  if (!ult || !freq || !ret) return;
+  const dica = document.createElement('small'); dica.className = 'dica-idade';
+  freq.after(dica);
+  const sugerir = () => {
+    const s = frequenciaPelaIdade(nasc?.value);
+    dica.textContent = s ? `Sugestão pela idade: ${s}` : '';
+    return s;
+  };
+  const calcular = () => {
+    if (!freq.value) { const s = sugerir(); if (s && ult.value) freq.value = s; }
+    if (freq.value === 'Sem retorno') { ret.value = ''; return; }
+    if (freq.value) ret.value = somarFrequencia(ult.value || hoje(), freq.value);
+    const marc = el('retorno_marcado'); if (marc) marc.value = 'Não';
+  };
+  ult.addEventListener('change', calcular);
+  freq.addEventListener('change', calcular);
+  nasc?.addEventListener('change', sugerir);
+  sugerir();
 }

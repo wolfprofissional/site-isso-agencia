@@ -1,9 +1,9 @@
 // =====================================================================
 //  RETORNOS — a agenda de contatos do dia
 // =====================================================================
-import { ETAPAS_ABERTAS, T } from './config.js';
+import { ETAPAS_ABERTAS, T, PERFIL } from './config.js';
 import { state, clinicaAtual } from './state.js';
-import { $$, esc, hoje, somarDias, diaDe, ddmm, hora, ha, diaLongo, semanaCurta, waLink, etapaNome, ICON, plural, brlCurto } from './util.js';
+import { $$, esc, hoje, somarDias, diaDe, ddmm, hora, ha, diaLongo, semanaCurta, waLink, etapaNome, ICON, plural, brlCurto, idade, primeiroNome } from './util.js';
 import { badgeRetorno } from './funil.js';
 
 function grupos() {
@@ -12,8 +12,13 @@ function grupos() {
   const porRet = (a, b) => (a.proximo_retorno || '').localeCompare(b.proximo_retorno || '') || a.criado_em.localeCompare(b.criado_em);
   const porAval = (a, b) => a.data_avaliacao.localeCompare(b.data_avaliacao);
   const comAval = abertos.filter(l => l.etapa === 'agendado' && l.data_avaliacao);
+  const rc = l => l.extras?.retorno_consulta;
+  const comRetCons = PERFIL.retornoConsulta ? state.leads.filter(l => l.etapa !== 'perdido' && rc(l)) : [];
+  const porRc = (a, b) => rc(a).localeCompare(rc(b));
   return {
     abertos, comAval,
+    retCons: comRetCons.filter(l => rc(l) <= somarDias(h, 7)).sort(porRc),
+    retConsDia: k => comRetCons.filter(l => rc(l) === k),
     atrasados: abertos.filter(l => l.etapa !== 'agendado' && l.proximo_retorno && l.proximo_retorno < h).sort(porRet),
     hoje: abertos.filter(l => l.etapa !== 'agendado' && l.proximo_retorno === h).sort(porRet),
     novos: abertos.filter(l => l.etapa === 'novo' && !l.proximo_retorno).sort((a, b) => a.criado_em.localeCompare(b.criado_em)),
@@ -57,6 +62,40 @@ function item(l, modo) {
   </li>`;
 }
 
+function itemRetCons(l) {
+  const ex = l.extras || {}, h = hoje(), k = ex.retorno_consulta;
+  const wa = waLink(l, clinicaAtual()?.nome, 'retorno');
+  const marcado = ex.retorno_marcado === 'Sim';
+  const tag = marcado ? `<span class="tag tag-info">Retorno marcado</span>`
+    : k < h ? `<span class="tag tag-alerta">Retorno era ${ddmm(k)}</span>`
+    : k === h ? `<span class="tag tag-hoje">Retorno hoje</span>` : `<span class="tag tag-retcons">Retorno ${ddmm(k)}</span>`;
+  const crianca = ex.crianca ? `${esc(ex.crianca)}${ex.crianca_nasc ? ' · ' + esc(idade(ex.crianca_nasc)) : ''}` : esc(l.procedimento || '');
+  return `<li class="ret-item">
+    <button class="ret-info" data-action="abrir" data-id="${esc(l.id)}">
+      <strong>${esc(ex.crianca ? primeiroNome(ex.crianca) + ' · ' + l.nome : l.nome)}</strong>
+      <span class="ret-linha">${crianca}</span>
+      <span class="ret-linha muted">${ex.ultima_consulta ? 'Última consulta ' + ddmm(ex.ultima_consulta) : 'Sem data da última consulta'}${ex.frequencia ? ' · retorno a cada ' + esc(ex.frequencia) : ''}</span>
+    </button>
+    <div class="ret-lado">
+      ${tag}
+      <div class="ret-acoes">
+        ${wa ? `<a class="btn btn-wa btn-sm" href="${esc(wa)}" target="_blank" rel="noopener">${ICON.wa}<span>Chamar</span></a>` : ''}
+        ${marcado ? '' : `<button class="btn btn-sm" data-action="ret-marcou" data-id="${esc(l.id)}">Marcou</button>`}
+        <button class="btn btn-sm btn-ghost" data-action="ret-veio" data-id="${esc(l.id)}">${ICON.check}Veio</button>
+      </div>
+    </div>
+  </li>`;
+}
+
+function secaoRetCons(titulo, desc, itens) {
+  if (!itens.length) return '';
+  return `<section class="grupo grupo-info">
+    <header class="grupo-head"><h2>${titulo}</h2><span class="col-count">${itens.length}</span></header>
+    ${desc ? `<p class="grupo-desc">${desc}</p>` : ''}
+    <ul class="ret-lista">${itens.map(itemRetCons).join('')}</ul>
+  </section>`;
+}
+
 function secao(titulo, desc, itens, cls = '', modo = '') {
   if (!itens.length) return '';
   return `<section class="grupo ${cls}">
@@ -78,11 +117,12 @@ export function render() {
     { id: 'novos', n: g.novos.length, t: 'Sem resposta', d: `${T.pessoas} novos sem data`, cls: '' },
     { id: 'aval', n: g.avalHoje.length, t: `${T.Avals} hoje`, d: 'confirme pelo WhatsApp', cls: 'r-info' },
   ];
+  if (PERFIL.retornoConsulta) resumo.push({ id: 'retcons', n: g.retCons.filter(l => l.extras.retorno_marcado !== 'Sim').length, t: 'Retornos de consulta', d: 'vencidos e próximos 7 dias', cls: 'r-info' });
 
   const dias = Array.from({ length: 7 }, (_, i) => somarDias(h, i));
   const faixa = dias.map(k => {
     const d = g.porDia(k);
-    const n = d.ret.length + d.aval.length + (k === h ? g.atrasados.length + g.novos.length : 0);
+    const n = d.ret.length + d.aval.length + (k === h ? g.atrasados.length + g.novos.length : 0) + (PERFIL.retornoConsulta ? g.retConsDia(k).length : 0);
     return `<button class="dia ${f === 'dia:' + k || (f === 'hoje' && k === h) ? 'on' : ''}" data-filtro="${k === h ? 'hoje' : 'dia:' + k}">
       <span class="dia-sem">${k === h ? 'hoje' : semanaCurta(k)}</span>
       <span class="dia-num">${Number(k.slice(8))}</span>
@@ -96,6 +136,7 @@ export function render() {
     const k = f.slice(4), d = g.porDia(k);
     corpo = secao(`${T.Avals} · ${diaLongo(k)}`, '', d.aval, 'grupo-info', 'agenda')
       + secao(`Retornos · ${diaLongo(k)}`, '', d.ret)
+      + (PERFIL.retornoConsulta ? secaoRetCons(`Retornos de consulta · ${diaLongo(k)}`, '', g.retConsDia(k)) : '')
       || `<div class="vazio">Nada marcado para ${diaLongo(k)}.</div>`;
   } else {
     const so = id => f === 'hoje' || f === id;
@@ -103,6 +144,7 @@ export function render() {
       + (so('aval') ? secao(`${T.Avals} que já passaram`, `Ainda estão como “marcada”. O ${T.pessoa} veio?`, g.avalPassadas, 'grupo-alerta', 'agenda') : '')
       + (so('atrasados') ? secao('Atrasados', 'O retorno combinado já passou. Comece por aqui.', g.atrasados, 'grupo-alerta') : '')
       + (so('hojeret') ? secao('Retornar hoje', '', g.hoje, 'grupo-hoje') : '')
+      + (PERFIL.retornoConsulta && so('retcons') ? secaoRetCons('Retornos de consulta', 'Quem já é paciente e está na hora de voltar. Chame no WhatsApp, marque “Marcou” quando agendar e “Veio” depois da consulta: o próximo retorno é calculado sozinho.', g.retCons) : '')
       + (so('novos') ? secao(`${T.Pessoas} novos sem resposta`, `Chamaram e ainda não têm data de retorno. Responder rápido aumenta muito a chance de marcar a ${T.aval}.`, g.novos) : '');
     if (!corpo) corpo = `<div class="vazio vazio-grande"><span class="vazio-mark">isso<span class="bang">!</span></span>Todos os retornos em dia.</div>`;
   }

@@ -54,7 +54,9 @@ export function waLink(lead, clinicaNome, tipo = 'msg') {
   let d = String(lead.telefone || '').replace(/\D/g, '');
   if (!d) return null;
   if (d.length <= 11) d = '55' + d;
-  let msg = tipo === 'confirma' && lead.data_avaliacao ? CONFIG.WHATSAPP_CONFIRMA : CONFIG.WHATSAPP_MSG;
+  let msg = tipo === 'retorno' ? CONFIG.WHATSAPP_RETORNO : tipo === 'confirma' && lead.data_avaliacao ? CONFIG.WHATSAPP_CONFIRMA : CONFIG.WHATSAPP_MSG;
+  const crianca = primeiroNome(lead.extras?.crianca);
+  msg = msg.replace('{crianca}', crianca ? (lead.extras?.crianca_sexo === 'Menino' ? 'do ' : 'da ') + crianca : 'da criança');
   const k = diaDe(lead.data_avaliacao);
   const quando = k ? (k === hoje() ? 'hoje' : k === somarDias(hoje(), 1) ? 'amanhã' : `${diaCurto(k)}`) + ` às ${hora(lead.data_avaliacao)}` : '';
   msg = msg.replace('{nome}', primeiroNome(lead.nome)).replace('{clinica}', clinicaNome || '').replace('{quando}', quando);
@@ -85,3 +87,38 @@ export const ICON = {
   copiar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>',
   grafico: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 20V10m7 10V4m7 16v-7"/></svg>',
 };
+
+// ---------- pediatria: idade e retorno da consulta ----------
+export function idade(nasc, ref = hoje()) {
+  if (!nasc) return '';
+  const a = kDate(nasc), b = kDate(ref);
+  let m = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
+  if (b.getDate() < a.getDate()) m--;
+  if (m < 0) return '';
+  if (m === 0) { const d = diasEntre(nasc, ref); return d <= 1 ? 'recém-nascido' : `${d} dias`; }
+  if (m < 24) return plural(m, 'mês', 'meses');
+  const anos = Math.floor(m / 12), r = m % 12;
+  return plural(anos, 'ano') + (r && anos < 6 ? ` e ${plural(r, 'mês', 'meses')}` : '');
+}
+const FREQ_DIAS = { '7 dias': 7, '15 dias': 15 };
+const FREQ_MESES = { '1 mês': 1, '2 meses': 2, '3 meses': 3, '6 meses': 6, '1 ano': 12 };
+export function somarFrequencia(k, freq) {
+  if (!k || !freq) return '';
+  if (FREQ_DIAS[freq]) return somarDias(k, FREQ_DIAS[freq]);
+  const n = FREQ_MESES[freq]; if (!n) return '';
+  const d = kDate(k), alvo = new Date(d.getFullYear(), d.getMonth() + n, 1);
+  const ult = new Date(alvo.getFullYear(), alvo.getMonth() + 1, 0).getDate();
+  alvo.setDate(Math.min(d.getDate(), ult));
+  return isoDia(alvo);
+}
+// sugestão de acompanhamento (puericultura) pela idade da criança
+export function frequenciaPelaIdade(nasc) {
+  if (!nasc) return '';
+  const m = Math.floor(diasEntre(nasc, hoje()) / 30.44);
+  if (m < 1) return '15 dias';
+  if (m < 6) return '1 mês';
+  if (m < 12) return '2 meses';
+  if (m < 24) return '3 meses';
+  if (m < 72) return '6 meses';
+  return '1 ano';
+}
