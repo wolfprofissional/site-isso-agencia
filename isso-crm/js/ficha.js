@@ -68,7 +68,7 @@ export function renderFicha(lead) {
     let x = grupos.find(y => y.nome === g); if (!x) { x = { nome: g, campos: [] }; grupos.push(x); }
     x.campos.push(c);
   }
-  return `<details class="ficha" ${preenchidos || PERFIL.id === 'agencia' || PERFIL.retornoConsulta ? 'open' : ''}>
+  return `<details class="ficha" ${preenchidos || PERFIL.id === 'agencia' || PERFIL.retornoConsulta || PERFIL.fichaAberta ? 'open' : ''}>
     <summary><span>Ficha completa</span><small>${preenchidos ? `${preenchidos} de ${campos.length} preenchidos` : 'opcional: tudo fica salvo para consultar depois'}</small></summary>
     ${grupos.map(g => `<fieldset class="ficha-grupo"><legend>${esc(g.nome)}</legend><div class="grid2">
       ${g.campos.map(c => {
